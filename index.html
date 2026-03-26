@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Express — Loud in the City</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ===== LOADER ===== -->
+  <div id="loader">
+    <div class="l-glow"></div>
+    <div class="l-ring l-ring-1"></div>
+    <div class="l-ring l-ring-2"></div>
+    <div class="l-ring l-ring-3"></div>
+    <svg id="conn-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="orb-canvas"></div>
+    <div id="l-center">
+      <div class="l-logo">
+        <div class="l-logo-main">Bangalore<br>Express</div>
+        <div class="l-logo-div"></div>
+        <div class="l-logo-sub">Loud in the City</div>
+      </div>
+      <div class="l-punchline" id="l-punch">Wait… <span class="hi">something big</span> is loading</div>
+    </div>
+    <div id="l-footer">
+      <div class="l-track">
+        <div class="l-fill" id="l-fill"></div>
+      </div>
+      <div class="l-caption" id="l-cap">Preparing your experience</div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN ===== -->
+  <div id="main-content">
+
+    <header class="navbar">
+      <div class="nav-container">
+
+        <!-- LEFT: BRAND -->
+        <div class="nav-brand">
+          <img src="/img/ban_ex_logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
+
+          <div class="nav-text">
+            <div class="nav-name">Bangalore Express</div>
+            <div class="nav-tag">Loud in the City</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: LINKS -->
+        <ul class="nav-links">
+          <li><a href="#">Spaces</a></li>
+          <li><a href="#">Dining</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#" class="nav-btn">Book Now</a></li>
+        </ul>
+
+      </div>
+    </header>
+
+    <script>
+      const navbar = document.querySelector('.navbar');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+    </script>
+
+    <!-- ===== HERO SLIDER ===== -->
+    <section class="hero-slider" id="heroSlider">
+      <!-- SLIDE 1: Fine Dining (left) + Banquet Hall (right) -->
+      <div class="hs-slide active" id="hs-0">
+        <div class="hs-left">
+          <img src="/img/resturnat.jpg" alt="Fine Dining">
+          <div class="hs-left-badge">
+            <div class="hs-left-badge-inner">
+              <span class="hs-badge-label">🍽️ Fine Dining</span>
+              <span class="hs-badge-punch">Crafted with love, served with soul</span>
+            </div>
+          </div>
+        </div>
+        <div class="hs-right">
+          <img src="/img/banqueethall.jpg" alt="Banquet Hall">
+          <div class="hs-right-badge">
+            <div class="hs-right-badge-inner">
+              <span class="hs-badge-label">🏛️ Banquet Hall</span>
+              <span class="hs-badge-punch">Where your grandest moments find their stage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: cricket lounge (left) + EV charging station (right) -->
+      <div class="hs-slide" id="hs-1">
+        <div class="hs-left">
+          <img src="/img/Nostalgia ✨✨.jpg" alt="Cricket Lounge">
+          <div class="hs-left-badge">
+            <div class="hs-left-badge-inner">
+              <span class="hs-badge-label">🏏 Cricket Lounge</span>
+              <span class="hs-badge-punch">Book a lane — feel the roar of the crowd</span>
+            </div>
+          </div>
+        </div>
+        <div class="hs-right">
+          <img src="/img/ChatGPT Image Mar 24, 2026, 03_55_57 PM.png" alt="EV Charging Station">
+          <div class="hs-right-badge">
+            <div class="hs-right-badge-inner">
+              <span class="hs-badge-label">⚡ EV Charging Station</span>
+              <span class="hs-badge-punch">Charge green while you dine & unwind </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: Supermart (left) + bakery (right) -->
+      <div class="hs-slide" id="hs-2">
+        <div class="hs-left">
+          <img src="/img/mart.png" alt="Supermart">
+          <div class="hs-left-badge">
+            <div class="hs-left-badge-inner">
+              <span class="hs-badge-label">🛒 Supermart</span>
+              <span class="hs-badge-punch">Gourmet grocery, beautifully reimagined</span>
+            </div>
+          </div>
+        </div>
+        <div class="hs-right">
+          <img src="/img/bakery (2).png" alt="Bakery">
+          <div class="hs-right-badge">
+            <div class="hs-right-badge-inner">
+              <span class="hs-badge-label">🍰 Bakery & Patisserie</span>
+              <span class="hs-badge-punch">Every layer, a love story baked fresh daily</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4:food + Noodles food (right) -->
+      <div class="hs-slide" id="hs-3">
+        <div class="hs-left">
+          <img src="/img/food1 .png" alt="Food">
+          <div class="hs-left-badge">
+            <div class="hs-left-badge-inner">
+              <span class="hs-badge-label">Authentic foods</span>
+              <span class="hs-badge-punch">Enjoy each bite with a story</span>
+            </div>
+          </div>
+        </div>
+        <div class="hs-right">
+          <img src="/img/biriyani.png" alt="BIRIYANI">
+          <div class="hs-right-badge">
+            <div class="hs-right-badge-inner">
+              <span class="hs-badge-label">🍜 Chef's Favorite</span>
+              <span class="hs-badge-punch">Biriyani that tells a Bangalore story</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: Grilled food (left) + Grilled food (right) -->
+      <div class="hs-slide" id="hs-4">
+        <div class="hs-left">
+          <img src="/img/food grilled1.jpg" alt="Grilled Food">
+          <div class="hs-left-badge">
+            <div class="hs-left-badge-inner">
+              <span class="hs-badge-label">Grilled Food</span>
+              <span class="hs-badge-punch">Grilled food to fellow your cravings</span>
+            </div>
+          </div>
+        </div>
+        <div class="hs-right">
+          <img src="/img/grilled2.png" alt="Nonveg Grilled Food">
+          <div class="hs-right-badge">
+            <div class="hs-right-badge-inner">
+              <span class="hs-badge-label">🔥 Grill & Tandoor</span>
+              <span class="hs-badge-punch">Bold flavours, smoky aromas, pure indulgence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      Thin divider
+      <div class="hs-divider"></div>
+
+      <!-- Center logo overlay -->
+      <div class="hs-center-logo">
+        <div class="hs-logo-box">
+          <span class="hs-logo-name">Bangalore Express</span>
+          <span class="hs-logo-sub">Loud in the City</span>
+        </div>
+      </div>
+
+      <!-- Slide counter -->
+      <div class="hs-counter"><span id="hsCurrentNum">1</span> / <span id="hsTotalNum">5</span></div>
+
+      <!-- Bottom-right yellow arrow -->
+      <button class="hs-arrow-btn" onclick="hsNext()" aria-label="Next slide">›</button>
+
+      <!-- Progress bar -->
+      <div class="hs-progress">
+        <div class="hs-progress-fill" id="hsProgressFill"></div>
+      </div>
+
+    </section>
+
+    <!-- ===== SPACES ===== -->
+
+    <!-- ===== SPACES SECTION - FIXED AUTO-SLIDE (Only when visible) ===== -->
+    <!-- ===== SPACES SECTION - FIXED JS + CLEAN STYLE ===== -->
+    <section class="spaces-sec">
+      <div class="spaces-hdr">
+        <div class="sec-lbl">✦ Our Spaces</div>
+        <h2 class="sec-ttl">Seven Worlds Under One Roof</h2>
+        <p class="sec-dsc">Where every space tells its own elegant story.</p>
+      </div>
+
+      <div class="spaces-row">
+
+        <div class="space-item">
+          <div class="circle">🏛️</div>
+          <h4>Banquet Hall</h4>
+        </div>
+
+        <div class="space-item">
+          <div class="circle">🏏</div>
+          <h4>Cricket Lounge</h4>
+        </div>
+
+        <div class="space-item">
+          <div class="circle">🛒</div>
+          <h4>Supermart</h4>
+        </div>
+
+        <div class="space-item">
+          <div class="circle">⚡</div>
+          <h4>EV Station</h4>
+        </div>
+
+        <div class="space-item">
+          <div class="circle">🍰</div>
+          <h4>Bakery & Patisserie</h4>
+        </div>
+
+        <div class="space-item">
+          <div class="circle">🎤</div>
+          <h4>Open Mic</h4>
+        </div>
+
+        <div class="space-item">
+          <div class="circle">🍽️</div>
+          <h4>Restaurant & Bar</h4>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===== Our Story ===== -->
+    <section class="story-sec">
+      <div class="story-container">
+
+        <!-- IMAGE SIDE -->
+        <div class="story-image">
+          <img src="/img/resturnat.jpg" alt="Our Story">
+        </div>
+
+        <!-- CONTENT SIDE -->
+        <div class="story-content">
+          <div class="story-label">✦ Our Story</div>
+          <h2 class="story-title">Crafting Experiences, Not Just Spaces</h2>
+
+          <p class="story-text">
+            At Bangalore Express, we envisioned more than just a destination — we created a world
+            where dining, entertainment, and lifestyle seamlessly come together under one roof.
+          </p>
+
+          <p class="story-text">
+            From elegant celebrations in our banquet hall to vibrant evenings at our restaurant
+            and open mic nights, every space is designed to create unforgettable moments.
+          </p>
+
+          <div class="story-highlight">
+            A place where every visit becomes a memory worth reliving.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ===== WHY ===== -->
+    <section class="why-sec">
+      <div class="why-grid">
+        <div class="why-l">
+          <div class="sec-lbl">✦ Why Choose Us</div>
+          <h2 class="sec-ttl">The City's Most Complete Destination</h2>
+          <p class="sec-dsc">From morning coffee to midnight celebrations, Bangalore Express has built a world where
+            every visit feels new.</p>
+          <div class="why-feats">
+            <div class="w-feat">
+              <div class="wf-ico">🎪</div>
+              <div class="wf-n">All-In-One Venue</div>
+              <div class="wf-d">7 distinct spaces, one seamless experience</div>
+            </div>
+            <div class="w-feat">
+              <div class="wf-ico">👨‍🍳</div>
+              <div class="wf-n">Chef-Led Dining</div>
+              <div class="wf-d">Menus crafted with passion & local flavours</div>
+            </div>
+            <div class="w-feat">
+              <div class="wf-ico">📍</div>
+              <div class="wf-n">Prime Location</div>
+              <div class="wf-d">Heart of Bangalore, easy access & parking</div>
+            </div>
+            <div class="w-feat">
+              <div class="wf-ico">🌿</div>
+              <div class="wf-n">Eco-Conscious</div>
+              <div class="wf-d">Green design, EV support & sustainable ops</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="why-stats">
+            <div class="st-card">
+              <div class="st-num">7</div>
+              <div class="st-lbl">Unique Spaces</div>
+            </div>
+            <div class="st-card">
+              <div class="st-num">500+</div>
+              <div class="st-lbl">Events Hosted</div>
+            </div>
+            <div class="st-card">
+              <div class="st-num">50K+</div>
+              <div class="st-lbl">Happy Guests</div>
+            </div>
+            <div class="st-card">
+              <div class="st-num">365</div>
+              <div class="st-lbl">Days Open</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- testimonial -->
+    <section class="testimonial-sec">
+      <div class="testimonial-header">
+        <div class="sec-label">✦ Testimonials</div>
+        <h2 class="sec-title">What Our Guests Say</h2>
+      </div>
+
+      <div class="testimonial-wrapper">
+
+        <!-- CARD 1 -->
+        <div class="testimonial-card">
+          <div class="quote">“</div>
+          <p class="testimonial-text">
+            An absolutely stunning place. The ambience, food, and service were beyond expectations.
+            Every corner feels thoughtfully designed.
+          </p>
+
+          <div class="client">
+            <img src="/img/cli1.jpg" alt="client">
+            <div>
+              <h4>Rahul Mehta</h4>
+              <span>Entrepreneur</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="testimonial-card active">
+          <div class="quote">“</div>
+          <p class="testimonial-text">
+            A complete lifestyle destination. From dining to events, everything is top-notch.
+            Highly recommended for premium experiences.
+          </p>
+
+          <div class="client">
+            <img src="/img/cli2.jpg" alt="client">
+            <div>
+              <h4>Rohit Sharma</h4>
+              <span>Event Planner</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="testimonial-card">
+          <div class="quote">“</div>
+          <p class="testimonial-text">
+            The open mic nights are incredible! A perfect blend of culture, food, and entertainment.Highly recommended
+            for premium experiences.
+          </p>
+
+          <div class="client">
+            <img src="/img/cli3.jpg" alt="client">
+            <div>
+              <h4>Amit Verma</h4>
+              <span>Artist</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-sec">
+      <div class="cta-inner">
+        <div class="sec-lbl">✦ Ready to Experience It?</div>
+        <h2 class="sec-ttl">Book Your Space Today</h2>
+        <p class="sec-dsc">Whether it's a wedding, a match, a power lunch or a lazy Sunday — there's a space waiting for
+          you.</p>
+        <div class="cta-pills">
+          <span class="cta-pill">🏛️ Banquet Hall</span>
+          <span class="cta-pill">🏏 Cricket Lounge</span>
+          <span class="cta-pill">🛒 Supermart</span>
+          <span class="cta-pill">⚡ EV Station</span>
+          <span class="cta-pill">🍰 Bakery</span>
+          <span class="cta-pill">🎤 Open Mic</span>
+          <span class="cta-pill">🍽️ Restaurant</span>
+        </div>
+        <a href="#" class="cta-btn">Book Now — It's Free to Enquire</a>
+      </div>
+    </section>
+
+    <!-- blog -->
+    <section class="blog-sec">
+      <div class="blog-header">
+        <div class="sec-label">✦ Journal</div>
+        <h2 class="sec-title">Stories & Experiences</h2>
+      </div>
+
+      <div class="blog-timeline">
+
+        <!-- ITEM 1 -->
+        <div class="blog-item">
+          <div class="blog-img">
+            <img src="/img/grilled2.png" alt="">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Events</span>
+            <h3>Hosting Unforgettable Celebrations</h3>
+            <p>Our banquet hall transforms every event into a luxurious experience with curated ambience and
+              personalized service.</p>
+            <a href="#" class="read-more">Read Story →</a>
+          </div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="blog-item reverse">
+          <div class="blog-img">
+            <img src="/img/biriyani.png" alt="">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Dining</span>
+            <h3>A Culinary Journey Like No Other</h3>
+            <p>Experience bold flavors, handcrafted dishes, and a dining atmosphere that redefines modern luxury.</p>
+            <a href="#" class="read-more">Read Story →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-container">
+
+        <!-- COL 1: BRAND -->
+        <div class="footer-col brand">
+          <div class="logo-circle"><img src="/img/ban_ex_logo.png" alt="Logo" class="nav-logo"
+              onerror="this.style.display='none'"></div>
+          <h3>Bangalore Express</h3>
+          <p class="tagline">Loud in the City</p>
+
+          <div class="socials">
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- COL 2: QUICK LINKS -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Spaces</a></li>
+            <li><a href="#">Dining</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 3: POLICIES -->
+        <div class="footer-col">
+          <h4>Policies</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Booking Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 4: CONTACT -->
+        <div class="footer-col contact">
+          <h4>Contact</h4>
+
+          <p><span>📍</span> Bhubaneswar, Odisha, India</p>
+          <p><span>📧</span> info@bangaloreexpress.com</p>
+          <p><span>📞</span> +91 98765 43210</p>
+
+        </div>
+
+      </div>
+
+      <!-- BOTTOM -->
+      <div class="footer-bottom">
+        <p>© 2026 Bangalore Express. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // ============================================================
+    // LOADER — smooth float-in, 3.5s total
+    // ============================================================
+    const SPACES = [
+      { emoji: '🏛️', label: 'Banquet Hall', punch: 'Grand celebrations await you...' },
+      { emoji: '🏏', label: 'Cricket Lounge', punch: 'Feel the roar of the crowd...' },
+      { emoji: '🛒', label: 'Supermart', punch: 'Gourmet living, redefined...' },
+      { emoji: '⚡', label: 'EV Station', punch: 'Charge green, drive further...' },
+      { emoji: '🍰', label: 'Bakery & Patisserie', punch: 'Every layer, a love story...' },
+      { emoji: '🎤', label: 'Open Mic', punch: 'Where the city finds its voice...' },
+      { emoji: '🍽️', label: 'Restaurant & Bar', punch: 'Flavours that tell a Bangalore story...' },
+    ];
+
+    const ORBIT_R = 200, LOGO_EDGE = 98, STAMP_EDGE = 44;
+    const DURATION = 3500; // ← reduced from 5800ms to 3500ms
+
+    const orbCanvas = document.getElementById('orb-canvas');
+    const connSvg = document.getElementById('conn-svg');
+    const lFill = document.getElementById('l-fill');
+    const lCap = document.getElementById('l-cap');
+    const lPunch = document.getElementById('l-punch');
+
+    function polar(angleDeg, r) {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    const stampEls = [], lineEls = [], n = SPACES.length;
+
+    SPACES.forEach((sp, i) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'o-stamp';
+
+      const circ = document.createElement('div');
+      circ.className = 'stamp-circ';
+
+      const emo = document.createElement('span');
+      emo.className = 'stamp-emo';
+      emo.textContent = sp.emoji;
+
+      const lbl = document.createElement('div');
+      lbl.className = 'stamp-lbl';
+      lbl.textContent = sp.label;
+
+      circ.appendChild(emo);
+      circ.appendChild(lbl);
+      wrap.appendChild(circ);
+      orbCanvas.appendChild(wrap);
+      stampEls.push(wrap);
+
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('class', 'c-line');
+      connSvg.appendChild(line);
+      lineEls.push(line);
+    });
+
+    function layout() {
+      SPACES.forEach((sp, i) => {
+        const angle = (360 / n) * i;
+        const sPos = polar(angle, ORBIT_R);
+        const innerP = polar(angle, LOGO_EDGE);
+        const outerP = polar(angle, ORBIT_R - STAMP_EDGE);
+        stampEls[i].style.left = sPos.x + 'px';
+        stampEls[i].style.top = sPos.y + 'px';
+        lineEls[i].setAttribute('x1', innerP.x);
+        lineEls[i].setAttribute('y1', innerP.y);
+        lineEls[i].setAttribute('x2', outerP.x);
+        lineEls[i].setAttribute('y2', outerP.y);
+      });
+    }
+    layout();
+    window.addEventListener('resize', layout);
+
+    // Stagger each node — smooth float in, evenly spaced across duration
+    const stepDelay = (DURATION * 0.7) / n; // use 70% of duration for stagger
+    SPACES.forEach((sp, i) => {
+      setTimeout(() => {
+        stampEls[i].classList.add('visible'); // triggers CSS transition — smooth scale+fade
+        lineEls[i].classList.add('on');
+        lPunch.style.opacity = '0';
+        setTimeout(() => {
+          lPunch.innerHTML = `<em>${sp.punch}</em>`;
+          lPunch.style.opacity = '1';
+        }, 200);
+      }, 300 + stepDelay * i);
+    });
+
+    // Progress bar — smooth fill
+    const t0 = Date.now();
+    (function tick() {
+      const pct = Math.min(((Date.now() - t0) / DURATION) * 100, 100);
+      lFill.style.width = pct + '%';
+      const done = Math.min(Math.floor((pct / 100) * n), n - 1);
+      lCap.textContent = pct < 98
+        ? SPACES[done].label + '...'
+        : 'Welcome to Bangalore Express';
+      if (pct < 100) requestAnimationFrame(tick);
+    })();
+
+    // Reveal — elegant fade out loader, fade in page
+    setTimeout(() => {
+      lPunch.style.opacity = '0';
+      setTimeout(() => {
+        lPunch.innerHTML = '<span class="hi">✦ Welcome to Bangalore Express ✦</span>';
+        lPunch.style.opacity = '1';
+      }, 300);
+
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.transition = 'opacity 0.8s ease';
+        loader.style.opacity = '0';
+        setTimeout(() => {
+          loader.style.display = 'none';
+          document.getElementById('main-content').classList.add('revealed');
+        }, 800);
+      }, 600);
+    }, DURATION);
+
+    // ============================================================
+    // HERO SLIDER
+    // ============================================================
+    let hsCur = 0;
+    const HS_TOTAL = 5;
+    const HS_INTERVAL = 5000;
+    let hsTimer, hsProgressTimer, hsProgress = 0;
+
+    document.getElementById('hsTotalNum').textContent = HS_TOTAL;
+
+    function hsGoTo(idx) {
+      document.getElementById('hs-' + hsCur).classList.remove('active');
+      hsCur = (idx + HS_TOTAL) % HS_TOTAL;
+      document.getElementById('hs-' + hsCur).classList.add('active');
+      document.getElementById('hsCurrentNum').textContent = hsCur + 1;
+      hsResetProgress();
+    }
+
+    function hsNext() { hsGoTo(hsCur + 1); }
+
+    function hsResetProgress() {
+      hsProgress = 0;
+      clearInterval(hsProgressTimer);
+      const fill = document.getElementById('hsProgressFill');
+      fill.style.transition = 'none';
+      fill.style.width = '0%';
+      setTimeout(() => {
+        fill.style.transition = 'width 0.1s linear';
+        hsProgressTimer = setInterval(() => {
+          hsProgress += (100 / (HS_INTERVAL / 100));
+          if (hsProgress >= 100) { hsProgress = 0; }
+          fill.style.width = hsProgress + '%';
+        }, 100);
+      }, 50);
+    }
+
+    // Auto-rotate
+    function hsStartAuto() {
+      clearInterval(hsTimer);
+      hsTimer = setInterval(hsNext, HS_INTERVAL);
+      hsResetProgress();
+    }
+    setTimeout(hsStartAuto, 1400);
+
+    // Restart auto after manual click
+    document.querySelector('.hs-arrow-btn').addEventListener('click', () => {
+      clearInterval(hsTimer);
+      hsTimer = setInterval(hsNext, HS_INTERVAL);
+      hsResetProgress();
+    });
+
+    // ============================================================
+    // SPACES SPLIT SLIDER
+    // ============================================================
+    let curSlide = 0, total = 6;
+    (function buildDots() { const d = document.getElementById('slDots'); for (let i = 0; i < total; i++) { const dot = document.createElement('div'); dot.className = 's-dot' + (i === 0 ? ' on' : ''); dot.onclick = () => go(i); d.appendChild(dot); } })();
+    function go(n) { document.getElementById('sl-' + curSlide).classList.remove('on'); curSlide = (n + total) % total; document.getElementById('sl-' + curSlide).classList.add('on'); document.querySelectorAll('.s-dot').forEach((d, i) => d.classList.toggle('on', i === curSlide)); }
+    function nextSlide() { go(curSlide + 1); }
+    function prevSlide() { go(curSlide - 1); }
+    setInterval(nextSlide, 5400);
+  </script>
+</body>
+
+</html>
