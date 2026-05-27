@@ -1,723 +1,2252 @@
+html
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bangalore Express — Loud in the City</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project X — Full Operational Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1614;
+    --paper: #F5F0E8;
+    --cream: #EDE7D6;
+    --gold: #C9A84C;
+    --gold-light: #E8D49A;
+    --gold-dark: #8C6D28;
+    --rust: #B54E2A;
+    --forest: #2A5C45;
+    --navy: #1E3A5F;
+    --slate: #4A5568;
+    --muted: #8A7F74;
+    --border: #D4C9B4;
+    --white: #FDFAF4;
+
+    /* Phase colors */
+    --c-lead: #B54E2A;
+    --c-crm: #8C4A1E;
+    --c-contact: #2A5C45;
+    --c-proposal: #1E3A5F;
+    --c-contract: #4A2080;
+    --c-client: #C9A84C;
+    --c-project: #2A5C45;
+    --c-payment: #B54E2A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    font-family: 'Outfit', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--white); }
+  .header-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .canvas {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 48px 0 20px;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--white);
+    background: var(--ink);
+    padding: 3px 9px;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── FLOW CONNECTOR ── */
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .flow-arrow::before, .flow-arrow::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+    max-width: 80px;
+  }
+  .arrow-icon { font-size: 18px; color: var(--gold); }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    gap: 12px;
+  }
+  .cards-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .cards-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+  /* ── BASE CARD ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--gold));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,22,20,0.1); }
+  .card:hover::before { opacity: 1; }
+  .card.active { border-color: var(--card-accent, var(--gold)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--card-accent, var(--gold)) 15%, transparent); }
+  .card.active::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: var(--slate);
+    line-height: 1.5;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--cream);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .tag.auto {
+    background: #E6F4EC;
+    color: #2A5C45;
+    border-color: #A5D6B7;
+  }
+  .tag.required {
+    background: #FFF0E8;
+    color: var(--rust);
+    border-color: #F0B49A;
+  }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 14px;
+    animation: slideDown 0.25s ease;
+    position: relative;
+    border-left: 4px solid var(--panel-accent, var(--gold));
+  }
+  .detail-panel.open { display: block; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--muted);
+    transition: all 0.15s;
+  }
+  .panel-close:hover { background: var(--ink); color: var(--white); }
+
+  .panel-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .panel-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .field-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .field-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .field-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .field-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold-dark);
+    margin-top: 2px;
+  }
+
+  .panel-section {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .panel-section-title {
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .rules-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .rules-list li {
+    font-size: 13px;
+    color: var(--slate);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .rules-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .rules-list li.auto-rule::before { content: '⚡'; }
+  .rules-list li.warn-rule::before { content: '⚠'; color: var(--rust); }
+
+  .status-flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .status-pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .status-pill.active-status {
+    background: var(--gold-light);
+    border-color: var(--gold);
+    color: var(--gold-dark);
+  }
+  .status-pill.trigger-status {
+    background: #E6F4EC;
+    border-color: #A5D6B7;
+    color: var(--forest);
+  }
+  .status-arrow {
+    font-size: 14px;
+    color: var(--muted);
+    padding: 0 6px;
+  }
+
+  /* ── PHASE BLOCKS ── */
+  .phase-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .phase-block-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid transparent;
+  }
+  .phase-block-header:hover { background: var(--cream); }
+  .phase-block-header.expanded { border-bottom-color: var(--border); }
+  .phase-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .phase-block-title {
+    font-weight: 600;
+    font-size: 14px;
+    flex: 1;
+  }
+  .phase-block-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .phase-chevron {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .phase-block-header.expanded .phase-chevron { transform: rotate(90deg); }
+  .phase-block-body {
+    display: none;
+    padding: 16px 20px;
+    gap: 10px;
+  }
+  .phase-block-body.open { display: flex; flex-wrap: wrap; }
+
+  /* ── SUBMODULE CARD ── */
+  .submod {
+    flex: 1;
+    min-width: 180px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .submod:hover { background: var(--paper); border-color: var(--gold); }
+  .submod.active { border-color: var(--gold); background: #FFF8E8; }
+  .submod-icon { font-size: 18px; margin-bottom: 6px; display: block; }
+  .submod-title { font-weight: 600; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+  .submod-desc { font-size: 11px; color: var(--slate); line-height: 1.45; }
+
+  /* ── MINI TABLE ── */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .mini-table th {
+    background: var(--cream);
+    padding: 7px 10px;
+    text-align: left;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .mini-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--slate);
+    vertical-align: top;
+  }
+  .mini-table tr:last-child td { border-bottom: none; }
+  .mini-table code {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--cream);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--gold-dark);
+  }
+
+  /* ── PIPELINE BAR ── */
+  .pipeline {
+    display: flex;
+    gap: 2px;
+    margin: 20px 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .pipe-step {
+    flex: 1;
+    min-width: 90px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .pipe-step::after {
+    content: '›';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--border);
+    z-index: 1;
+  }
+  .pipe-step:last-child::after { display: none; }
+  .pipe-step:hover { background: var(--gold-light); border-color: var(--gold); }
+  .pipe-step.active-pipe { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .pipe-step.active-pipe .pipe-label { color: var(--gold); }
+  .pipe-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .pipe-step.active-pipe .pipe-num { color: var(--muted); }
+  .pipe-label { font-size: 11px; font-weight: 600; color: var(--ink); }
+
+  /* ── PROPOSAL CONTENT ── */
+  .proposal-section {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .proposal-section-header {
+    background: var(--cream);
+    padding: 9px 14px;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+  }
+  .proposal-section-body {
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 6px;
+  }
+  .prop-item {
+    font-size: 12px;
+    color: var(--slate);
+    padding: 5px 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .prop-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .cards-grid.cols-4, .cards-grid.cols-5 { grid-template-columns: repeat(2, 1fr); }
+    .cards-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+    header { padding: 18px 20px; }
+    .canvas { padding: 28px 16px; }
+  }
+  @media (max-width: 600px) {
+    .cards-grid.cols-3, .cards-grid.cols-2 { grid-template-columns: 1fr; }
+    .cards-grid.cols-4, .cards-grid.cols-5 { grid-template-columns: 1fr; }
+  }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .badge-auto { background: #E6F4EC; color: var(--forest); border: 1px solid #A5D6B7; }
+  .badge-manual { background: #FFF0E8; color: var(--rust); border: 1px solid #F0B49A; }
+  .badge-trigger { background: #E8E6FB; color: #4A2080; border: 1px solid #C5BDED; }
+
+  /* ── INTRO PIPELINE ── */
+  .intro-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--ink);
+    border-radius: 10px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    margin-bottom: 36px;
+  }
+  .intro-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .intro-step-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .intro-step-label {
+    font-size: 11px;
+    color: #C8B89A;
+    white-space: nowrap;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .intro-step:hover .intro-step-label { color: var(--gold); }
+  .intro-sep {
+    color: #3A3230;
+    font-size: 18px;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 2px dashed var(--border);
+    margin: 40px 0;
+  }
+</style>
 </head>
-
 <body>
-  <!-- ===== LOADER ===== -->
-  <div id="loader">
-    <div class="l-glow"></div>
-    <div class="l-ring l-ring-1"></div>
-    <div class="l-ring l-ring-2"></div>
-    <div class="l-ring l-ring-3"></div>
-    <svg id="conn-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-    <div id="orb-canvas"></div>
-    <div id="l-center">
-      <div class="l-logo">
-        <div class="l-logo-main">Bangalore<br>Express</div>
-        <div class="l-logo-div"></div>
-        <div class="l-logo-sub">Loud in the City</div>
-      </div>
-      <div class="l-punchline" id="l-punch">Wait… <span class="hi">something big</span> is loading</div>
+
+<header>
+  <div class="logo">Project <span>X</span></div>
+  <div class="header-sub">Full Operational Flow — Lead to Delivery</div>
+</header>
+
+<div class="canvas">
+
+  <!-- INTRO PIPELINE NAV -->
+  <div class="intro-bar">
+    <div class="intro-step" onclick="scrollTo('sec-lead')">
+      <div class="intro-step-dot" style="background:#B54E2A"></div>
+      <div class="intro-step-label">Lead Entry</div>
     </div>
-    <div id="l-footer">
-      <div class="l-track">
-        <div class="l-fill" id="l-fill"></div>
-      </div>
-      <div class="l-caption" id="l-cap">Preparing your experience</div>
+    <div class="intro-sep">›</div>
+    <div class="intro-step" onclick="scrollTo('sec-crm')">
+      <div class="intro-step-dot" style="background:#8C4A1E"></div>
+      <div class="intro-step-label">CRM</div>
+    </div>
+    <div class="intro-sep">›</div>
+    <div class="intro-step" onclick="scrollTo('sec-contact')">
+      <div class="intro-step-dot" style="background:#2A5C45"></div>
+      <div class="intro-step-label">Contact &amp; Outreach</div>
+    </div>
+    <div class="intro-sep">›</div>
+    <div class="intro-step" onclick="scrollTo('sec-proposal')">
+      <div class="intro-step-dot" style="background:#1E3A5F"></div>
+      <div class="intro-step-label">Proposal</div>
+    </div>
+    <div class="intro-sep">›</div>
+    <div class="intro-step" onclick="scrollTo('sec-contract')">
+      <div class="intro-step-dot" style="background:#4A2080"></div>
+      <div class="intro-step-label">Contract</div>
+    </div>
+    <div class="intro-sep">›</div>
+    <div class="intro-step" onclick="scrollTo('sec-client')">
+      <div class="intro-step-dot" style="background:#C9A84C"></div>
+      <div class="intro-step-label">Client Mgmt</div>
+    </div>
+    <div class="intro-sep">›</div>
+    <div class="intro-step" onclick="scrollTo('sec-project')">
+      <div class="intro-step-dot" style="background:#2A5C45"></div>
+      <div class="intro-step-label">Project Mgmt</div>
+    </div>
+    <div class="intro-sep">›</div>
+    <div class="intro-step" onclick="scrollTo('sec-payment')">
+      <div class="intro-step-dot" style="background:#B54E2A"></div>
+      <div class="intro-step-label">Payment</div>
     </div>
   </div>
 
-  <!-- ===== MAIN ===== -->
-  <div id="main-content">
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 1: LEAD ENTRY -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sec-lead">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Lead Entry</h2>
+      <div class="section-line"></div>
+      <span class="section-badge" style="color:var(--rust);border-color:var(--rust)">Top of Funnel</span>
+    </div>
 
-    <header class="navbar">
-      <div class="nav-container">
+    <div class="cards-grid cols-3">
+      <div class="card" style="--card-accent:#B54E2A" onclick="togglePanel('p-lead-web')">
+        <span class="card-icon">🌐</span>
+        <div class="card-title">Web Form / Landing Page</div>
+        <div class="card-desc">Visitor fills the contact/inquiry form on the website. Auto-captured into CRM.</div>
+        <div class="card-tags"><span class="tag auto">auto-capture</span><span class="tag">source tracked</span></div>
+      </div>
+      <div class="card" style="--card-accent:#B54E2A" onclick="togglePanel('p-lead-ref')">
+        <span class="card-icon">🤝</span>
+        <div class="card-title">Referral / Partner</div>
+        <div class="card-desc">Referred by existing client or partner. Source tagged. Partner credited.</div>
+        <div class="card-tags"><span class="tag">referral tag</span><span class="tag">partner credit</span></div>
+      </div>
+      <div class="card" style="--card-accent:#B54E2A" onclick="togglePanel('p-lead-manual')">
+        <span class="card-icon">✏️</span>
+        <div class="card-title">Manual Entry</div>
+        <div class="card-desc">Sales team manually adds a lead from a call, event, LinkedIn, or cold outreach.</div>
+        <div class="card-tags"><span class="tag required">manual</span><span class="tag">assign owner</span></div>
+      </div>
+    </div>
 
-        <!-- LEFT: BRAND -->
-        <div class="nav-brand">
-          <img src="/img/ban_ex_logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
-
-          <div class="nav-text">
-            <div class="nav-name">Bangalore Express</div>
-            <div class="nav-tag">Loud in the City</div>
-          </div>
-        </div>
-
-        <!-- RIGHT: LINKS -->
-        <ul class="nav-links">
-          <li><a href="#">Spaces</a></li>
-          <li><a href="#">Dining</a></li>
-          <li><a href="#">Events</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#" class="nav-btn">Book Now</a></li>
+    <!-- DETAIL PANELS -->
+    <div id="p-lead-web" class="detail-panel" style="--panel-accent:#B54E2A">
+      <button class="panel-close" onclick="closePanel('p-lead-web')">✕</button>
+      <div class="panel-title">Web Form Lead Capture</div>
+      <div class="panel-subtitle">TABLE: leads | trigger: form_submit</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Full Name</div><div class="field-type">VARCHAR(120) · required</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Email</div><div class="field-type">VARCHAR(255) · unique</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Phone</div><div class="field-type">VARCHAR(30) · optional</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Company</div><div class="field-type">VARCHAR(200)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Message / Need</div><div class="field-type">TEXT</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Lead Source</div><div class="field-type">ENUM: web_form, referral, manual, social, event</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">UTM Source</div><div class="field-type">VARCHAR(100) · auto</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Assigned To</div><div class="field-type">FK → users.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Created At</div><div class="field-type">TIMESTAMP · auto</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: new, contacted, qualified, proposal_sent, won, lost</div></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Automation Rules</div>
+        <ul class="rules-list">
+          <li class="auto-rule">Lead auto-assigned to available sales rep (round robin)</li>
+          <li class="auto-rule">Welcome email sent to lead within 2 minutes</li>
+          <li class="auto-rule">Sales rep notified via in-app + email</li>
+          <li>Status defaults to <strong>New</strong> on creation</li>
         </ul>
-
       </div>
-    </header>
+    </div>
 
-    <script>
-      const navbar = document.querySelector('.navbar');
-
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-      });
-    </script>
-
-    <!-- ===== HERO SLIDER ===== -->
-    <section class="hero-slider" id="heroSlider">
-      <!-- SLIDE 1: Fine Dining (left) + Banquet Hall (right) -->
-      <div class="hs-slide active" id="hs-0">
-        <div class="hs-left">
-          <img src="/img/resturnat.jpg" alt="Fine Dining">
-          <div class="hs-left-badge">
-            <div class="hs-left-badge-inner">
-              <span class="hs-badge-label">🍽️ Fine Dining</span>
-              <span class="hs-badge-punch">Crafted with love, served with soul</span>
-            </div>
-          </div>
-        </div>
-        <div class="hs-right">
-          <img src="/img/banqueethall.jpg" alt="Banquet Hall">
-          <div class="hs-right-badge">
-            <div class="hs-right-badge-inner">
-              <span class="hs-badge-label">🏛️ Banquet Hall</span>
-              <span class="hs-badge-punch">Where your grandest moments find their stage</span>
-            </div>
-          </div>
-        </div>
+    <div id="p-lead-manual" class="detail-panel" style="--panel-accent:#B54E2A">
+      <button class="panel-close" onclick="closePanel('p-lead-manual')">✕</button>
+      <div class="panel-title">Manual Lead Entry</div>
+      <div class="panel-subtitle">TABLE: leads | actor: sales_rep</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Full Name</div><div class="field-type">VARCHAR(120) · required</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Email</div><div class="field-type">VARCHAR(255)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Phone</div><div class="field-type">VARCHAR(30)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Company</div><div class="field-type">VARCHAR(200)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Source</div><div class="field-type">ENUM: linkedin, event, cold_call, other</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Notes</div><div class="field-type">TEXT · initial context</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Priority</div><div class="field-type">ENUM: low, medium, high, hot</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Expected Value</div><div class="field-type">DECIMAL(12,2) · optional</div></div>
       </div>
+    </div>
 
-      <!-- SLIDE 2: cricket lounge (left) + EV charging station (right) -->
-      <div class="hs-slide" id="hs-1">
-        <div class="hs-left">
-          <img src="/img/Nostalgia ✨✨.jpg" alt="Cricket Lounge">
-          <div class="hs-left-badge">
-            <div class="hs-left-badge-inner">
-              <span class="hs-badge-label">🏏 Cricket Lounge</span>
-              <span class="hs-badge-punch">Book a lane — feel the roar of the crowd</span>
-            </div>
-          </div>
-        </div>
-        <div class="hs-right">
-          <img src="/img/ChatGPT Image Mar 24, 2026, 03_55_57 PM.png" alt="EV Charging Station">
-          <div class="hs-right-badge">
-            <div class="hs-right-badge-inner">
-              <span class="hs-badge-label">⚡ EV Charging Station</span>
-              <span class="hs-badge-punch">Charge green while you dine & unwind </span>
-            </div>
-          </div>
-        </div>
+    <div id="p-lead-ref" class="detail-panel" style="--panel-accent:#B54E2A">
+      <button class="panel-close" onclick="closePanel('p-lead-ref')">✕</button>
+      <div class="panel-title">Referral Lead</div>
+      <div class="panel-subtitle">TABLE: leads | FK: referral_source_id</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Referred By (Client)</div><div class="field-type">FK → clients.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Partner Name</div><div class="field-type">VARCHAR(200)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Referral Commission %</div><div class="field-type">DECIMAL(5,2)</div></div>
       </div>
-
-      <!-- SLIDE 3: Supermart (left) + bakery (right) -->
-      <div class="hs-slide" id="hs-2">
-        <div class="hs-left">
-          <img src="/img/mart.png" alt="Supermart">
-          <div class="hs-left-badge">
-            <div class="hs-left-badge-inner">
-              <span class="hs-badge-label">🛒 Supermart</span>
-              <span class="hs-badge-punch">Gourmet grocery, beautifully reimagined</span>
-            </div>
-          </div>
-        </div>
-        <div class="hs-right">
-          <img src="/img/bakery (2).png" alt="Bakery">
-          <div class="hs-right-badge">
-            <div class="hs-right-badge-inner">
-              <span class="hs-badge-label">🍰 Bakery & Patisserie</span>
-              <span class="hs-badge-punch">Every layer, a love story baked fresh daily</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SLIDE 4:food + Noodles food (right) -->
-      <div class="hs-slide" id="hs-3">
-        <div class="hs-left">
-          <img src="/img/food1 .png" alt="Food">
-          <div class="hs-left-badge">
-            <div class="hs-left-badge-inner">
-              <span class="hs-badge-label">Authentic foods</span>
-              <span class="hs-badge-punch">Enjoy each bite with a story</span>
-            </div>
-          </div>
-        </div>
-        <div class="hs-right">
-          <img src="/img/biriyani.png" alt="BIRIYANI">
-          <div class="hs-right-badge">
-            <div class="hs-right-badge-inner">
-              <span class="hs-badge-label">🍜 Chef's Favorite</span>
-              <span class="hs-badge-punch">Biriyani that tells a Bangalore story</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SLIDE 5: Grilled food (left) + Grilled food (right) -->
-      <div class="hs-slide" id="hs-4">
-        <div class="hs-left">
-          <img src="/img/food grilled1.jpg" alt="Grilled Food">
-          <div class="hs-left-badge">
-            <div class="hs-left-badge-inner">
-              <span class="hs-badge-label">Grilled Food</span>
-              <span class="hs-badge-punch">Grilled food to fellow your cravings</span>
-            </div>
-          </div>
-        </div>
-        <div class="hs-right">
-          <img src="/img/grilled2.png" alt="Nonveg Grilled Food">
-          <div class="hs-right-badge">
-            <div class="hs-right-badge-inner">
-              <span class="hs-badge-label">🔥 Grill & Tandoor</span>
-              <span class="hs-badge-punch">Bold flavours, smoky aromas, pure indulgence</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      Thin divider
-      <div class="hs-divider"></div>
-
-      <!-- Center logo overlay -->
-      <div class="hs-center-logo">
-        <div class="hs-logo-box">
-          <span class="hs-logo-name">Bangalore Express</span>
-          <span class="hs-logo-sub">Loud in the City</span>
-        </div>
-      </div>
-
-      <!-- Slide counter -->
-      <div class="hs-counter"><span id="hsCurrentNum">1</span> / <span id="hsTotalNum">5</span></div>
-
-      <!-- Bottom-right yellow arrow -->
-      <button class="hs-arrow-btn" onclick="hsNext()" aria-label="Next slide">›</button>
-
-      <!-- Progress bar -->
-      <div class="hs-progress">
-        <div class="hs-progress-fill" id="hsProgressFill"></div>
-      </div>
-
-    </section>
-
-    <!-- ===== SPACES ===== -->
-
-    <!-- ===== SPACES SECTION - FIXED AUTO-SLIDE (Only when visible) ===== -->
-    <!-- ===== SPACES SECTION - FIXED JS + CLEAN STYLE ===== -->
-    <section class="spaces-sec">
-      <div class="spaces-hdr">
-        <div class="sec-lbl">✦ Our Spaces</div>
-        <h2 class="sec-ttl">Seven Worlds Under One Roof</h2>
-        <p class="sec-dsc">Where every space tells its own elegant story.</p>
-      </div>
-
-      <div class="spaces-row">
-
-        <div class="space-item">
-          <div class="circle">🏛️</div>
-          <h4>Banquet Hall</h4>
-        </div>
-
-        <div class="space-item">
-          <div class="circle">🏏</div>
-          <h4>Cricket Lounge</h4>
-        </div>
-
-        <div class="space-item">
-          <div class="circle">🛒</div>
-          <h4>Supermart</h4>
-        </div>
-
-        <div class="space-item">
-          <div class="circle">⚡</div>
-          <h4>EV Station</h4>
-        </div>
-
-        <div class="space-item">
-          <div class="circle">🍰</div>
-          <h4>Bakery & Patisserie</h4>
-        </div>
-
-        <div class="space-item">
-          <div class="circle">🎤</div>
-          <h4>Open Mic</h4>
-        </div>
-
-        <div class="space-item">
-          <div class="circle">🍽️</div>
-          <h4>Restaurant & Bar</h4>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ===== Our Story ===== -->
-    <section class="story-sec">
-      <div class="story-container">
-
-        <!-- IMAGE SIDE -->
-        <div class="story-image">
-          <img src="/img/resturnat.jpg" alt="Our Story">
-        </div>
-
-        <!-- CONTENT SIDE -->
-        <div class="story-content">
-          <div class="story-label">✦ Our Story</div>
-          <h2 class="story-title">Crafting Experiences, Not Just Spaces</h2>
-
-          <p class="story-text">
-            At Bangalore Express, we envisioned more than just a destination — we created a world
-            where dining, entertainment, and lifestyle seamlessly come together under one roof.
-          </p>
-
-          <p class="story-text">
-            From elegant celebrations in our banquet hall to vibrant evenings at our restaurant
-            and open mic nights, every space is designed to create unforgettable moments.
-          </p>
-
-          <div class="story-highlight">
-            A place where every visit becomes a memory worth reliving.
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-
-    <!-- ===== WHY ===== -->
-    <section class="why-sec">
-      <div class="why-grid">
-        <div class="why-l">
-          <div class="sec-lbl">✦ Why Choose Us</div>
-          <h2 class="sec-ttl">The City's Most Complete Destination</h2>
-          <p class="sec-dsc">From morning coffee to midnight celebrations, Bangalore Express has built a world where
-            every visit feels new.</p>
-          <div class="why-feats">
-            <div class="w-feat">
-              <div class="wf-ico">🎪</div>
-              <div class="wf-n">All-In-One Venue</div>
-              <div class="wf-d">7 distinct spaces, one seamless experience</div>
-            </div>
-            <div class="w-feat">
-              <div class="wf-ico">👨‍🍳</div>
-              <div class="wf-n">Chef-Led Dining</div>
-              <div class="wf-d">Menus crafted with passion & local flavours</div>
-            </div>
-            <div class="w-feat">
-              <div class="wf-ico">📍</div>
-              <div class="wf-n">Prime Location</div>
-              <div class="wf-d">Heart of Bangalore, easy access & parking</div>
-            </div>
-            <div class="w-feat">
-              <div class="wf-ico">🌿</div>
-              <div class="wf-n">Eco-Conscious</div>
-              <div class="wf-d">Green design, EV support & sustainable ops</div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="why-stats">
-            <div class="st-card">
-              <div class="st-num">7</div>
-              <div class="st-lbl">Unique Spaces</div>
-            </div>
-            <div class="st-card">
-              <div class="st-num">500+</div>
-              <div class="st-lbl">Events Hosted</div>
-            </div>
-            <div class="st-card">
-              <div class="st-num">50K+</div>
-              <div class="st-lbl">Happy Guests</div>
-            </div>
-            <div class="st-card">
-              <div class="st-num">365</div>
-              <div class="st-lbl">Days Open</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- testimonial -->
-    <section class="testimonial-sec">
-      <div class="testimonial-header">
-        <div class="sec-label">✦ Testimonials</div>
-        <h2 class="sec-title">What Our Guests Say</h2>
-      </div>
-
-      <div class="testimonial-wrapper">
-
-        <!-- CARD 1 -->
-        <div class="testimonial-card">
-          <div class="quote">“</div>
-          <p class="testimonial-text">
-            An absolutely stunning place. The ambience, food, and service were beyond expectations.
-            Every corner feels thoughtfully designed.
-          </p>
-
-          <div class="client">
-            <img src="/img/cli1.jpg" alt="client">
-            <div>
-              <h4>Rahul Mehta</h4>
-              <span>Entrepreneur</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="testimonial-card active">
-          <div class="quote">“</div>
-          <p class="testimonial-text">
-            A complete lifestyle destination. From dining to events, everything is top-notch.
-            Highly recommended for premium experiences.
-          </p>
-
-          <div class="client">
-            <img src="/img/cli2.jpg" alt="client">
-            <div>
-              <h4>Rohit Sharma</h4>
-              <span>Event Planner</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="testimonial-card">
-          <div class="quote">“</div>
-          <p class="testimonial-text">
-            The open mic nights are incredible! A perfect blend of culture, food, and entertainment.Highly recommended
-            for premium experiences.
-          </p>
-
-          <div class="client">
-            <img src="/img/cli3.jpg" alt="client">
-            <div>
-              <h4>Amit Verma</h4>
-              <span>Artist</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-
-    <!-- ===== CTA ===== -->
-    <section class="cta-sec">
-      <div class="cta-inner">
-        <div class="sec-lbl">✦ Ready to Experience It?</div>
-        <h2 class="sec-ttl">Book Your Space Today</h2>
-        <p class="sec-dsc">Whether it's a wedding, a match, a power lunch or a lazy Sunday — there's a space waiting for
-          you.</p>
-        <div class="cta-pills">
-          <span class="cta-pill">🏛️ Banquet Hall</span>
-          <span class="cta-pill">🏏 Cricket Lounge</span>
-          <span class="cta-pill">🛒 Supermart</span>
-          <span class="cta-pill">⚡ EV Station</span>
-          <span class="cta-pill">🍰 Bakery</span>
-          <span class="cta-pill">🎤 Open Mic</span>
-          <span class="cta-pill">🍽️ Restaurant</span>
-        </div>
-        <a href="#" class="cta-btn">Book Now — It's Free to Enquire</a>
-      </div>
-    </section>
-
-    <!-- blog -->
-    <section class="blog-sec">
-      <div class="blog-header">
-        <div class="sec-label">✦ Journal</div>
-        <h2 class="sec-title">Stories & Experiences</h2>
-      </div>
-
-      <div class="blog-timeline">
-
-        <!-- ITEM 1 -->
-        <div class="blog-item">
-          <div class="blog-img">
-            <img src="/img/grilled2.png" alt="">
-          </div>
-          <div class="blog-content">
-            <span class="blog-tag">Events</span>
-            <h3>Hosting Unforgettable Celebrations</h3>
-            <p>Our banquet hall transforms every event into a luxurious experience with curated ambience and
-              personalized service.</p>
-            <a href="#" class="read-more">Read Story →</a>
-          </div>
-        </div>
-
-        <!-- ITEM 2 -->
-        <div class="blog-item reverse">
-          <div class="blog-img">
-            <img src="/img/biriyani.png" alt="">
-          </div>
-          <div class="blog-content">
-            <span class="blog-tag">Dining</span>
-            <h3>A Culinary Journey Like No Other</h3>
-            <p>Experience bold flavors, handcrafted dishes, and a dining atmosphere that redefines modern luxury.</p>
-            <a href="#" class="read-more">Read Story →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-      <div class="footer-container">
-
-        <!-- COL 1: BRAND -->
-        <div class="footer-col brand">
-          <div class="logo-circle"><img src="/img/ban_ex_logo.png" alt="Logo" class="nav-logo"
-              onerror="this.style.display='none'"></div>
-          <h3>Bangalore Express</h3>
-          <p class="tagline">Loud in the City</p>
-
-          <div class="socials">
-            <a href="#"><i class="fab fa-youtube"></i></a>
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-whatsapp"></i></a>
-          </div>
-        </div>
-
-        <!-- COL 2: QUICK LINKS -->
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="#">Spaces</a></li>
-            <li><a href="#">Dining</a></li>
-            <li><a href="#">Events</a></li>
-            <li><a href="#">About Us</a></li>
-          </ul>
-        </div>
-
-        <!-- COL 3: POLICIES -->
-        <div class="footer-col">
-          <h4>Policies</h4>
-          <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms & Conditions</a></li>
-            <li><a href="#">Refund Policy</a></li>
-            <li><a href="#">Booking Policy</a></li>
-          </ul>
-        </div>
-
-        <!-- COL 4: CONTACT -->
-        <div class="footer-col contact">
-          <h4>Contact</h4>
-
-          <p><span>📍</span> Bhubaneswar, Odisha, India</p>
-          <p><span>📧</span> info@bangaloreexpress.com</p>
-          <p><span>📞</span> +91 98765 43210</p>
-
-        </div>
-
-      </div>
-
-      <!-- BOTTOM -->
-      <div class="footer-bottom">
-        <p>© 2026 Bangalore Express. All rights reserved.</p>
-      </div>
-    </footer>
-
+    </div>
   </div>
 
-  <script>
-    // ============================================================
-    // LOADER — smooth float-in, 3.5s total
-    // ============================================================
-    const SPACES = [
-      { emoji: '🏛️', label: 'Banquet Hall', punch: 'Grand celebrations await you...' },
-      { emoji: '🏏', label: 'Cricket Lounge', punch: 'Feel the roar of the crowd...' },
-      { emoji: '🛒', label: 'Supermart', punch: 'Gourmet living, redefined...' },
-      { emoji: '⚡', label: 'EV Station', punch: 'Charge green, drive further...' },
-      { emoji: '🍰', label: 'Bakery & Patisserie', punch: 'Every layer, a love story...' },
-      { emoji: '🎤', label: 'Open Mic', punch: 'Where the city finds its voice...' },
-      { emoji: '🍽️', label: 'Restaurant & Bar', punch: 'Flavours that tell a Bangalore story...' },
-    ];
+  <div class="flow-arrow"><span class="arrow-icon">↓</span> All sources create a unified lead record in CRM</div>
 
-    const ORBIT_R = 200, LOGO_EDGE = 98, STAMP_EDGE = 44;
-    const DURATION = 3500; // ← reduced from 5800ms to 3500ms
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 2: CRM -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sec-crm">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">CRM — Lead Pipeline</h2>
+      <div class="section-line"></div>
+      <span class="section-badge" style="color:var(--navy);border-color:var(--navy)">Central Hub</span>
+    </div>
 
-    const orbCanvas = document.getElementById('orb-canvas');
-    const connSvg = document.getElementById('conn-svg');
-    const lFill = document.getElementById('l-fill');
-    const lCap = document.getElementById('l-cap');
-    const lPunch = document.getElementById('l-punch');
+    <!-- STATUS FLOW -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:14px;">
+      <div class="panel-section-title" style="margin-bottom:10px;">Lead Status Pipeline</div>
+      <div class="status-flow">
+        <span class="status-pill active-status">New</span>
+        <span class="status-arrow">›</span>
+        <span class="status-pill">Contacted</span>
+        <span class="status-arrow">›</span>
+        <span class="status-pill">Qualified</span>
+        <span class="status-arrow">›</span>
+        <span class="status-pill">Proposal Sent</span>
+        <span class="status-arrow">›</span>
+        <span class="status-pill">Negotiating</span>
+        <span class="status-arrow">›</span>
+        <span class="status-pill trigger-status">Won → Client ⚡</span>
+        <span class="status-arrow">·</span>
+        <span class="status-pill" style="background:#FEE2E2;border-color:#F0B49A;color:#92400E;">Lost</span>
+      </div>
+    </div>
 
-    function polar(angleDeg, r) {
-      const rad = (angleDeg - 90) * Math.PI / 180;
-      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    <div class="cards-grid cols-4">
+      <div class="card" style="--card-accent:#8C4A1E" onclick="togglePanel('p-crm-profile')">
+        <span class="card-icon">👤</span>
+        <div class="card-title">Lead Profile</div>
+        <div class="card-desc">Full contact card with company, role, source, value estimate, notes timeline.</div>
+        <div class="card-tags"><span class="tag">contact info</span><span class="tag">activity log</span></div>
+      </div>
+      <div class="card" style="--card-accent:#8C4A1E" onclick="togglePanel('p-crm-activity')">
+        <span class="card-icon">📋</span>
+        <div class="card-title">Activity Log</div>
+        <div class="card-desc">Every email, call, meeting, note auto-logged with timestamp and rep name.</div>
+        <div class="card-tags"><span class="tag auto">auto-log</span><span class="tag">timeline view</span></div>
+      </div>
+      <div class="card" style="--card-accent:#8C4A1E" onclick="togglePanel('p-crm-pipeline')">
+        <span class="card-icon">📊</span>
+        <div class="card-title">Pipeline View</div>
+        <div class="card-desc">Kanban board of all leads by status. Drag to move stages. Filter by rep, value, date.</div>
+        <div class="card-tags"><span class="tag">kanban</span><span class="tag">filter &amp; sort</span></div>
+      </div>
+      <div class="card" style="--card-accent:#8C4A1E" onclick="togglePanel('p-crm-followup')">
+        <span class="card-icon">🔔</span>
+        <div class="card-title">Follow-up Tasks</div>
+        <div class="card-desc">Set reminders and tasks per lead. Overdue tasks flagged in dashboard.</div>
+        <div class="card-tags"><span class="tag auto">reminder auto</span><span class="tag">assign rep</span></div>
+      </div>
+    </div>
+
+    <div id="p-crm-profile" class="detail-panel" style="--panel-accent:#8C4A1E">
+      <button class="panel-close" onclick="closePanel('p-crm-profile')">✕</button>
+      <div class="panel-title">Lead Profile Card</div>
+      <div class="panel-subtitle">TABLE: leads + lead_contacts + lead_notes</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Lead ID</div><div class="field-type">UUID · PK · auto</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Full Name</div><div class="field-type">VARCHAR(120)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Email (Primary)</div><div class="field-type">VARCHAR(255)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Phone</div><div class="field-type">VARCHAR(30)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Company Name</div><div class="field-type">VARCHAR(200)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Job Title</div><div class="field-type">VARCHAR(100)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Lead Source</div><div class="field-type">ENUM: web, referral, manual, social</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Estimated Deal Value</div><div class="field-type">DECIMAL(12,2)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: new→won/lost</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Assigned Rep</div><div class="field-type">FK → users.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Priority</div><div class="field-type">ENUM: low/medium/high/hot</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Tags</div><div class="field-type">JSON array</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Last Contacted</div><div class="field-type">TIMESTAMP · auto-update</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Next Follow-up</div><div class="field-type">DATE</div></div>
+      </div>
+    </div>
+
+    <div id="p-crm-activity" class="detail-panel" style="--panel-accent:#8C4A1E">
+      <button class="panel-close" onclick="closePanel('p-crm-activity')">✕</button>
+      <div class="panel-title">Activity Log</div>
+      <div class="panel-subtitle">TABLE: lead_activities</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Activity Type</div><div class="field-type">ENUM: call, email, meeting, note, status_change</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Subject</div><div class="field-type">VARCHAR(255)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Body / Notes</div><div class="field-type">TEXT</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Duration (min)</div><div class="field-type">INT · for calls/meetings</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Performed By</div><div class="field-type">FK → users.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Performed At</div><div class="field-type">TIMESTAMP · auto</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Attachments</div><div class="field-type">JSON array of file URLs</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Outcome</div><div class="field-type">VARCHAR(200) · rep fills</div></div>
+      </div>
+    </div>
+
+    <div id="p-crm-pipeline" class="detail-panel" style="--panel-accent:#8C4A1E">
+      <button class="panel-close" onclick="closePanel('p-crm-pipeline')">✕</button>
+      <div class="panel-title">Pipeline View Logic</div>
+      <div class="panel-subtitle">VIEW: vw_pipeline_kanban</div>
+      <ul class="rules-list">
+        <li>Columns = lead status values (New / Contacted / Qualified / Proposal Sent / Negotiating / Won / Lost)</li>
+        <li>Each card shows: name, company, value, last activity, assigned rep</li>
+        <li>Drag card to column = auto status update with timestamp</li>
+        <li class="auto-rule">Status change triggers activity log entry automatically</li>
+        <li>Filters: by rep, by date range, by value, by source, by priority</li>
+        <li>Summary bar: total pipeline value, count by stage, win rate %</li>
+      </ul>
+    </div>
+
+    <div id="p-crm-followup" class="detail-panel" style="--panel-accent:#8C4A1E">
+      <button class="panel-close" onclick="closePanel('p-crm-followup')">✕</button>
+      <div class="panel-title">Follow-up Task System</div>
+      <div class="panel-subtitle">TABLE: lead_tasks</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Task Type</div><div class="field-type">ENUM: call, email, meeting, follow_up, proposal</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Due Date</div><div class="field-type">DATE</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Priority</div><div class="field-type">ENUM: low/medium/high</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: pending/done/overdue</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Remind At</div><div class="field-type">TIMESTAMP</div></div>
+      </div>
+      <ul class="rules-list" style="margin-top:10px">
+        <li class="auto-rule">Overdue tasks auto-escalate to manager if not actioned in 24h</li>
+        <li class="auto-rule">Dashboard shows today's tasks for each rep</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flow-arrow"><span class="arrow-icon">↓</span> Sales rep initiates contact from within the lead profile</div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 3: CONTACT & OUTREACH -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sec-contact">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Contact &amp; Outreach</h2>
+      <div class="section-line"></div>
+      <span class="section-badge" style="color:var(--forest);border-color:var(--forest)">2–3 Touchpoints</span>
+    </div>
+
+    <div class="cards-grid cols-3">
+      <div class="card" style="--card-accent:#2A5C45" onclick="togglePanel('p-contact-email')">
+        <span class="card-icon">📧</span>
+        <div class="card-title">Email Outreach</div>
+        <div class="card-desc">Templated or custom email sent from within the platform. Tracked opens, clicks, replies.</div>
+        <div class="card-tags"><span class="tag auto">open tracking</span><span class="tag">templates</span><span class="tag">thread history</span></div>
+      </div>
+      <div class="card" style="--card-accent:#2A5C45" onclick="togglePanel('p-contact-call')">
+        <span class="card-icon">📞</span>
+        <div class="card-title">Call Log</div>
+        <div class="card-desc">Log calls manually or via integration. Duration, outcome, next step recorded.</div>
+        <div class="card-tags"><span class="tag">call notes</span><span class="tag">duration</span><span class="tag">outcome</span></div>
+      </div>
+      <div class="card" style="--card-accent:#2A5C45" onclick="togglePanel('p-contact-meeting')">
+        <span class="card-icon">📅</span>
+        <div class="card-title">Meeting / Discovery Call</div>
+        <div class="card-desc">Schedule via calendar link. Meeting notes, minutes, and next steps saved to lead profile.</div>
+        <div class="card-tags"><span class="tag auto">calendar sync</span><span class="tag">meeting notes</span><span class="tag">agenda</span></div>
+      </div>
+    </div>
+
+    <div id="p-contact-email" class="detail-panel" style="--panel-accent:#2A5C45">
+      <button class="panel-close" onclick="closePanel('p-contact-email')">✕</button>
+      <div class="panel-title">Email Outreach</div>
+      <div class="panel-subtitle">TABLE: lead_emails | tracked via open pixel</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Subject</div><div class="field-type">VARCHAR(255)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Body</div><div class="field-type">TEXT (rich HTML)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Template Used</div><div class="field-type">FK → email_templates.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Sent By</div><div class="field-type">FK → users.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Sent At</div><div class="field-type">TIMESTAMP</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Opened At</div><div class="field-type">TIMESTAMP · tracked</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Clicked At</div><div class="field-type">TIMESTAMP · tracked</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Replied</div><div class="field-type">BOOLEAN</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Attachments</div><div class="field-type">JSON array</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Sequence #</div><div class="field-type">INT (1st, 2nd, 3rd touch)</div></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Email Sequence Logic</div>
+        <ul class="rules-list">
+          <li>1st email: Introduction + value proposition (Day 0)</li>
+          <li class="auto-rule">If no reply in 3 days → auto-reminder task created for rep</li>
+          <li>2nd email: Follow-up with case study / portfolio link (Day 3–5)</li>
+          <li>3rd email: Meeting request / soft close (Day 7–10)</li>
+          <li class="auto-rule">Each email auto-logged in lead activity timeline</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="p-contact-call" class="detail-panel" style="--panel-accent:#2A5C45">
+      <button class="panel-close" onclick="closePanel('p-contact-call')">✕</button>
+      <div class="panel-title">Call Log</div>
+      <div class="panel-subtitle">TABLE: lead_activities (type=call)</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Direction</div><div class="field-type">ENUM: inbound, outbound</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Duration (min)</div><div class="field-type">INT</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Notes</div><div class="field-type">TEXT</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Outcome</div><div class="field-type">ENUM: interested, not_interested, callback, meeting_set</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Next Step</div><div class="field-type">TEXT</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Follow-up Date</div><div class="field-type">DATE</div></div>
+      </div>
+    </div>
+
+    <div id="p-contact-meeting" class="detail-panel" style="--panel-accent:#2A5C45">
+      <button class="panel-close" onclick="closePanel('p-contact-meeting')">✕</button>
+      <div class="panel-title">Discovery Meeting</div>
+      <div class="panel-subtitle">TABLE: meetings | linked to lead_id</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Meeting Title</div><div class="field-type">VARCHAR(200)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Scheduled At</div><div class="field-type">TIMESTAMP</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Duration (min)</div><div class="field-type">INT</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Meeting Type</div><div class="field-type">ENUM: discovery, demo, negotiation, kickoff</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Attendees</div><div class="field-type">JSON (names + emails)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Agenda</div><div class="field-type">TEXT</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Minutes / Notes</div><div class="field-type">TEXT (rich text)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Action Items</div><div class="field-type">JSON array of tasks</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Outcome</div><div class="field-type">ENUM: proceed, hold, lost</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Recording URL</div><div class="field-type">VARCHAR(500) · optional</div></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Discovery Checklist (captured in meeting)</div>
+        <ul class="rules-list">
+          <li>Client's core problem / pain point</li>
+          <li>Current tools / competitors they use</li>
+          <li>Project scope and timeline expectation</li>
+          <li>Budget range and decision maker identified</li>
+          <li>Number of users / team size</li>
+          <li>Success metrics — how will they measure ROI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow"><span class="arrow-icon">↓</span> Lead qualified → Proposal prepared and sent</div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 4: PROPOSAL -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sec-proposal">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Proposal</h2>
+      <div class="section-line"></div>
+      <span class="section-badge" style="color:var(--navy);border-color:var(--navy)">Sales Close Tool</span>
+    </div>
+
+    <div class="cards-grid cols-4">
+      <div class="card" style="--card-accent:#1E3A5F" onclick="togglePanel('p-prop-builder')">
+        <span class="card-icon">📝</span>
+        <div class="card-title">Proposal Builder</div>
+        <div class="card-desc">Template-based builder. Pre-fill from lead data. Add sections, pricing, timeline.</div>
+        <div class="card-tags"><span class="tag auto">pre-filled</span><span class="tag">branded</span></div>
+      </div>
+      <div class="card" style="--card-accent:#1E3A5F" onclick="togglePanel('p-prop-content')">
+        <span class="card-icon">📄</span>
+        <div class="card-title">Proposal Content</div>
+        <div class="card-desc">What's inside: scope, deliverables, pricing, timeline, team, terms.</div>
+        <div class="card-tags"><span class="tag">scope</span><span class="tag">pricing</span><span class="tag">timeline</span></div>
+      </div>
+      <div class="card" style="--card-accent:#1E3A5F" onclick="togglePanel('p-prop-send')">
+        <span class="card-icon">📤</span>
+        <div class="card-title">Send &amp; Track</div>
+        <div class="card-desc">Sent via branded link. Track opens, section views, time spent. Set expiry date.</div>
+        <div class="card-tags"><span class="tag auto">view tracking</span><span class="tag">expiry</span></div>
+      </div>
+      <div class="card" style="--card-accent:#1E3A5F" onclick="togglePanel('p-prop-outcome')">
+        <span class="card-icon">✅</span>
+        <div class="card-title">Accept / Reject</div>
+        <div class="card-desc">Client accepts via online button. Rejected → reason captured. Won → auto to contract.</div>
+        <div class="card-tags"><span class="tag auto">status auto-update</span><span class="tag trigger">→ contract</span></div>
+      </div>
+    </div>
+
+    <div id="p-prop-builder" class="detail-panel" style="--panel-accent:#1E3A5F">
+      <button class="panel-close" onclick="closePanel('p-prop-builder')">✕</button>
+      <div class="panel-title">Proposal Builder</div>
+      <div class="panel-subtitle">TABLE: proposals | linked to lead_id + client_id</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Proposal ID</div><div class="field-type">UUID · PK</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Lead ID</div><div class="field-type">FK → leads.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Proposal Number</div><div class="field-type">VARCHAR(20) · auto-gen e.g. PRO-2024-001</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Template Used</div><div class="field-type">FK → proposal_templates.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Version</div><div class="field-type">INT (1,2,3… for revisions)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: draft/sent/viewed/accepted/rejected/expired</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Valid Until</div><div class="field-type">DATE · expiry</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Total Value</div><div class="field-type">DECIMAL(12,2) · calculated</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Currency</div><div class="field-type">VARCHAR(3) · ISO code</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Sent At</div><div class="field-type">TIMESTAMP</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">First Viewed At</div><div class="field-type">TIMESTAMP · auto</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Accepted At</div><div class="field-type">TIMESTAMP · auto on accept</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Rejection Reason</div><div class="field-type">TEXT · if rejected</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Created By</div><div class="field-type">FK → users.id</div></div>
+      </div>
+    </div>
+
+    <div id="p-prop-content" class="detail-panel" style="--panel-accent:#1E3A5F">
+      <button class="panel-close" onclick="closePanel('p-prop-content')">✕</button>
+      <div class="panel-title">What's Inside the Proposal</div>
+      <div class="panel-subtitle">Sections stored in: proposal_sections (JSON order)</div>
+
+      <div class="proposal-section">
+        <div class="proposal-section-header">1. Executive Summary</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Client's core challenge (from discovery)</div>
+          <div class="prop-item"><span class="prop-dot"></span>Our understanding of the brief</div>
+          <div class="prop-item"><span class="prop-dot"></span>Why we are the right fit</div>
+          <div class="prop-item"><span class="prop-dot"></span>Key outcome promised</div>
+        </div>
+      </div>
+      <div class="proposal-section">
+        <div class="proposal-section-header">2. Scope of Work</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Deliverable list (itemised)</div>
+          <div class="prop-item"><span class="prop-dot"></span>What is included / excluded</div>
+          <div class="prop-item"><span class="prop-dot"></span>Assumptions and dependencies</div>
+          <div class="prop-item"><span class="prop-dot"></span>Number of revisions allowed</div>
+        </div>
+      </div>
+      <div class="proposal-section">
+        <div class="proposal-section-header">3. Timeline &amp; Milestones</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Project start date</div>
+          <div class="prop-item"><span class="prop-dot"></span>Phase 1, 2, 3 deadlines</div>
+          <div class="prop-item"><span class="prop-dot"></span>Final delivery date</div>
+          <div class="prop-item"><span class="prop-dot"></span>Review / approval windows</div>
+        </div>
+      </div>
+      <div class="proposal-section">
+        <div class="proposal-section-header">4. Pricing</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Line-item breakdown (per service)</div>
+          <div class="prop-item"><span class="prop-dot"></span>Subtotal / discount / tax</div>
+          <div class="prop-item"><span class="prop-dot"></span>Grand total</div>
+          <div class="prop-item"><span class="prop-dot"></span>Payment schedule (deposit %, milestones)</div>
+          <div class="prop-item"><span class="prop-dot"></span>Currency and payment method</div>
+        </div>
+      </div>
+      <div class="proposal-section">
+        <div class="proposal-section-header">5. Our Team</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Team members assigned</div>
+          <div class="prop-item"><span class="prop-dot"></span>Roles and responsibilities</div>
+          <div class="prop-item"><span class="prop-dot"></span>Point of contact</div>
+        </div>
+      </div>
+      <div class="proposal-section">
+        <div class="proposal-section-header">6. Terms &amp; Conditions (Summary)</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Validity / expiry date</div>
+          <div class="prop-item"><span class="prop-dot"></span>IP ownership clause</div>
+          <div class="prop-item"><span class="prop-dot"></span>Confidentiality clause (NDA)</div>
+          <div class="prop-item"><span class="prop-dot"></span>Change request policy</div>
+          <div class="prop-item"><span class="prop-dot"></span>Termination clause summary</div>
+        </div>
+      </div>
+      <div class="proposal-section">
+        <div class="proposal-section-header">7. Acceptance Block</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Accept button (online)</div>
+          <div class="prop-item"><span class="prop-dot"></span>Request changes button</div>
+          <div class="prop-item"><span class="prop-dot"></span>Comments / questions field</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="p-prop-send" class="detail-panel" style="--panel-accent:#1E3A5F">
+      <button class="panel-close" onclick="closePanel('p-prop-send')">✕</button>
+      <div class="panel-title">Send &amp; Track</div>
+      <div class="panel-subtitle">TABLE: proposal_views | real-time tracking</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Unique View Link</div><div class="field-type">VARCHAR(500) · token-based</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Viewer Email</div><div class="field-type">VARCHAR(255)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Viewed At</div><div class="field-type">TIMESTAMP</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Time Spent (sec)</div><div class="field-type">INT per section</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Sections Viewed</div><div class="field-type">JSON (section + scroll depth)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Device</div><div class="field-type">VARCHAR(50) · auto-detect</div></div>
+      </div>
+      <ul class="rules-list" style="margin-top:10px">
+        <li class="auto-rule">Rep gets real-time notification when proposal is opened</li>
+        <li class="auto-rule">Reminder email to client 3 days before expiry</li>
+        <li class="auto-rule">Lead status auto-changes to "Proposal Sent" on send</li>
+      </ul>
+    </div>
+
+    <div id="p-prop-outcome" class="detail-panel" style="--panel-accent:#1E3A5F">
+      <button class="panel-close" onclick="closePanel('p-prop-outcome')">✕</button>
+      <div class="panel-title">Accept / Reject Flow</div>
+      <div class="panel-subtitle">Trigger: proposal.status = accepted</div>
+      <ul class="rules-list">
+        <li class="auto-rule">Proposal accepted → lead status changes to <strong>Won</strong></li>
+        <li class="auto-rule">Lead record auto-converts to <strong>Client</strong> record</li>
+        <li class="auto-rule">Contract auto-generated from proposal data</li>
+        <li class="auto-rule">Welcome email sent to new client</li>
+        <li class="auto-rule">Deposit invoice auto-created based on payment schedule in proposal</li>
+        <li>If rejected → rejection reason captured → lead stays in pipeline for re-engagement</li>
+      </ul>
+      <div class="panel-section">
+        <div class="panel-section-title">Status Transition</div>
+        <div class="status-flow">
+          <span class="status-pill active-status">Proposal Sent</span>
+          <span class="status-arrow">›</span>
+          <span class="status-pill trigger-status">Won → Client ⚡ auto</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow"><span class="arrow-icon">↓</span> Proposal accepted → Contract auto-generated</div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 5: CONTRACT -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sec-contract">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Contract &amp; Agreement</h2>
+      <div class="section-line"></div>
+      <span class="section-badge" style="color:#4A2080;border-color:#4A2080">Legal Binding</span>
+    </div>
+
+    <div class="cards-grid cols-3">
+      <div class="card" style="--card-accent:#4A2080" onclick="togglePanel('p-con-content')">
+        <span class="card-icon">📜</span>
+        <div class="card-title">Contract Content</div>
+        <div class="card-desc">Auto-filled from proposal. Full legal sections added. Customisable per client.</div>
+        <div class="card-tags"><span class="tag auto">auto-filled</span><span class="tag">legal clauses</span></div>
+      </div>
+      <div class="card" style="--card-accent:#4A2080" onclick="togglePanel('p-con-sign')">
+        <span class="card-icon">✍️</span>
+        <div class="card-title">E-Signature</div>
+        <div class="card-desc">Client signs online. Signature with timestamp, IP, device recorded. PDF copy auto-sent.</div>
+        <div class="card-tags"><span class="tag auto">timestamp</span><span class="tag auto">PDF saved</span><span class="tag">legally valid</span></div>
+      </div>
+      <div class="card" style="--card-accent:#4A2080" onclick="togglePanel('p-con-post')">
+        <span class="card-icon">⚡</span>
+        <div class="card-title">Post-Signature Triggers</div>
+        <div class="card-desc">Status → Client. Deposit invoice sent. Project created. Onboarding email sent.</div>
+        <div class="card-tags"><span class="tag auto">lead → client</span><span class="tag auto">project created</span></div>
+      </div>
+    </div>
+
+    <div id="p-con-content" class="detail-panel" style="--panel-accent:#4A2080">
+      <button class="panel-close" onclick="closePanel('p-con-content')">✕</button>
+      <div class="panel-title">What's in the Contract</div>
+      <div class="panel-subtitle">TABLE: contracts | auto-generated from proposals.id</div>
+
+      <div class="proposal-section">
+        <div class="proposal-section-header">Auto-pulled from Proposal</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Scope of work (full)</div>
+          <div class="prop-item"><span class="prop-dot"></span>Deliverable list</div>
+          <div class="prop-item"><span class="prop-dot"></span>Timeline and milestones</div>
+          <div class="prop-item"><span class="prop-dot"></span>Payment schedule</div>
+          <div class="prop-item"><span class="prop-dot"></span>Total project value</div>
+          <div class="prop-item"><span class="prop-dot"></span>Team / point of contact</div>
+        </div>
+      </div>
+      <div class="proposal-section">
+        <div class="proposal-section-header">Additional Legal Clauses</div>
+        <div class="proposal-section-body">
+          <div class="prop-item"><span class="prop-dot"></span>Intellectual Property ownership</div>
+          <div class="prop-item"><span class="prop-dot"></span>NDA / Confidentiality</div>
+          <div class="prop-item"><span class="prop-dot"></span>Termination conditions</div>
+          <div class="prop-item"><span class="prop-dot"></span>Late payment penalties</div>
+          <div class="prop-item"><span class="prop-dot"></span>Change request / CR process</div>
+          <div class="prop-item"><span class="prop-dot"></span>Limitation of liability</div>
+          <div class="prop-item"><span class="prop-dot"></span>Dispute resolution</div>
+          <div class="prop-item"><span class="prop-dot"></span>Governing law / jurisdiction</div>
+          <div class="prop-item"><span class="prop-dot"></span>Force majeure clause</div>
+          <div class="prop-item"><span class="prop-dot"></span>Warranty period (if applicable)</div>
+        </div>
+      </div>
+
+      <div class="fields-grid" style="margin-top:14px">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Contract ID</div><div class="field-type">UUID · PK</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Proposal ID</div><div class="field-type">FK → proposals.id</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Contract Number</div><div class="field-type">VARCHAR(20) · CON-2024-001</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: draft/sent/signed/terminated</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Signed By (Client)</div><div class="field-type">VARCHAR(200)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Signed At</div><div class="field-type">TIMESTAMP · auto</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Signer IP</div><div class="field-type">VARCHAR(50) · auto-captured</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">PDF URL</div><div class="field-type">VARCHAR(500) · stored file</div></div>
+      </div>
+    </div>
+
+    <div id="p-con-sign" class="detail-panel" style="--panel-accent:#4A2080">
+      <button class="panel-close" onclick="closePanel('p-con-sign')">✕</button>
+      <div class="panel-title">E-Signature Flow</div>
+      <div class="panel-subtitle">TABLE: contract_signatures</div>
+      <div class="fields-grid">
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Signer Name</div><div class="field-type">VARCHAR(200)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Signer Email</div><div class="field-type">VARCHAR(255)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Signature Data</div><div class="field-type">TEXT (base64 SVG)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Signed At</div><div class="field-type">TIMESTAMP · auto</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">IP Address</div><div class="field-type">VARCHAR(50) · auto</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Device Info</div><div class="field-type">TEXT · auto (user-agent)</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Audit Hash</div><div class="field-type">VARCHAR(64) SHA-256</div></div>
+        <div class="field-item"><div class="field-label">Field</div><div class="field-name">Signed PDF</div><div class="field-type">VARCHAR(500) · auto-generated</div></div>
+      </div>
+      <ul class="rules-list" style="margin-top:10px">
+        <li class="auto-rule">Signed PDF auto-emailed to both parties</li>
+        <li class="auto-rule">Signed PDF stored in client document vault</li>
+        <li class="auto-rule">Both parties get copy in their email + portal</li>
+      </ul>
+    </div>
+
+    <div id="p-con-post" class="detail-panel" style="--panel-accent:#4A2080">
+      <button class="panel-close" onclick="closePanel('p-con-post')">✕</button>
+      <div class="panel-title">Post-Signature Automation</div>
+      <div class="panel-subtitle">Trigger: contracts.status = signed</div>
+      <ul class="rules-list">
+        <li class="auto-rule">Lead record → <strong>Client record</strong> created in client_management</li>
+        <li class="auto-rule">Lead status in CRM → <strong>Won</strong>, timestamp logged</li>
+        <li class="auto-rule">Client portal account created, login email sent</li>
+        <li class="auto-rule">Project record auto-created from proposal milestones</li>
+        <li class="auto-rule">Deposit invoice auto-generated and sent to client</li>
+        <li class="auto-rule">Onboarding checklist triggered for internal team</li>
+        <li class="auto-rule">Account manager assigned and notified</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flow-arrow"><span class="arrow-icon">↓</span> Contract signed → Lead becomes Client. Full management begins.</div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 6: CLIENT MANAGEMENT -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sec-client">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Client Management</h2>
+      <div class="section-line"></div>
+      <span class="section-badge" style="color:var(--gold-dark);border-color:var(--gold)">Post-Contract</span>
+    </div>
+
+    <div style="display:grid;gap:10px;">
+
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#C9A84C"></div>
+          <div class="phase-block-title">A. Onboarding</div>
+          <div class="phase-block-sub">Getting the client set up and aligned</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-cm-onboard-welcome')">
+            <span class="submod-icon">👋</span>
+            <div class="submod-title">Welcome &amp; Portal Setup</div>
+            <div class="submod-desc">Client portal account created. Credentials sent. Brand customised welcome email.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-cm-onboard-checklist')">
+            <span class="submod-icon">✅</span>
+            <div class="submod-title">Onboarding Checklist</div>
+            <div class="submod-desc">Internal checklist: NDA signed, deposit received, kickoff scheduled, team assigned.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-cm-onboard-kickoff')">
+            <span class="submod-icon">🚀</span>
+            <div class="submod-title">Kickoff Meeting</div>
+            <div class="submod-desc">Kickoff call scheduled. Agenda auto-generated. Minutes stored. Project formally starts.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-cm-onboard-intake')">
+            <span class="submod-icon">📋</span>
+            <div class="submod-title">Client Intake Form</div>
+            <div class="submod-desc">Collect assets, credentials, brand guidelines, access permissions from client.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-cm-onboard-welcome" class="detail-panel" style="--panel-accent:#C9A84C">
+        <button class="panel-close" onclick="closePanel('p-cm-onboard-welcome')">✕</button>
+        <div class="panel-title">Welcome &amp; Portal Setup</div>
+        <div class="panel-subtitle">TABLE: clients + client_portal_accounts</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client ID</div><div class="field-type">UUID · PK · generated from lead</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Company Name</div><div class="field-type">VARCHAR(200)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Primary Contact</div><div class="field-type">FK → contacts.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Account Manager</div><div class="field-type">FK → users.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Portal Login Email</div><div class="field-type">VARCHAR(255)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Portal Status</div><div class="field-type">ENUM: pending/active/suspended</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Onboarding Status</div><div class="field-type">ENUM: pending/in_progress/complete</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client Since</div><div class="field-type">DATE · auto from contract sign</div></div>
+        </div>
+      </div>
+
+      <div id="p-cm-onboard-checklist" class="detail-panel" style="--panel-accent:#C9A84C">
+        <button class="panel-close" onclick="closePanel('p-cm-onboard-checklist')">✕</button>
+        <div class="panel-title">Onboarding Checklist</div>
+        <div class="panel-subtitle">TABLE: onboarding_tasks | linked to client_id</div>
+        <ul class="rules-list">
+          <li>Contract fully signed ✓</li>
+          <li>Deposit invoice sent and received ✓</li>
+          <li>Client portal account activated ✓</li>
+          <li>NDA / additional agreements signed ✓</li>
+          <li>Kickoff call scheduled ✓</li>
+          <li>Internal team assigned to project ✓</li>
+          <li>Client intake form sent and received ✓</li>
+          <li>Project created in system ✓</li>
+          <li class="auto-rule">Completion % tracked — dashboard shows onboarding progress</li>
+        </ul>
+      </div>
+
+      <div id="p-cm-onboard-kickoff" class="detail-panel" style="--panel-accent:#C9A84C">
+        <button class="panel-close" onclick="closePanel('p-cm-onboard-kickoff')">✕</button>
+        <div class="panel-title">Kickoff Meeting</div>
+        <div class="panel-subtitle">TABLE: meetings (type = kickoff) | linked to client_id + project_id</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Meeting Date</div><div class="field-type">TIMESTAMP</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Attendees</div><div class="field-type">JSON (both team + client)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Agenda Items</div><div class="field-type">JSON array</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Minutes</div><div class="field-type">TEXT (rich text)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Action Items</div><div class="field-type">JSON → auto-creates tasks</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Communication Channel</div><div class="field-type">ENUM: email/slack/teams/whatsapp/portal</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Reporting Frequency</div><div class="field-type">ENUM: daily/weekly/bi-weekly/monthly</div></div>
+        </div>
+      </div>
+
+      <div id="p-cm-onboard-intake" class="detail-panel" style="--panel-accent:#C9A84C">
+        <button class="panel-close" onclick="closePanel('p-cm-onboard-intake')">✕</button>
+        <div class="panel-title">Client Intake Form</div>
+        <div class="panel-subtitle">TABLE: client_intake | one per client</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Brand Guidelines URL</div><div class="field-type">VARCHAR(500)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Uploaded Assets</div><div class="field-type">JSON (file list)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">CMS / Platform Access</div><div class="field-type">TEXT (encrypted credentials)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Key Stakeholders</div><div class="field-type">JSON (name, email, role)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Do Not Contact List</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Special Instructions</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Completed At</div><div class="field-type">TIMESTAMP</div></div>
+        </div>
+      </div>
+
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#C9A84C"></div>
+          <div class="phase-block-title">B. Client Profile</div>
+          <div class="phase-block-sub">Ongoing client data — projects, payments, documents, contacts</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-cm-profile')">
+            <span class="submod-icon">🏢</span>
+            <div class="submod-title">Company Profile</div>
+            <div class="submod-desc">Full company data, multiple contacts, billing address, industry, account tier.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-cm-contacts')">
+            <span class="submod-icon">👥</span>
+            <div class="submod-title">Contacts</div>
+            <div class="submod-desc">Multiple contacts per client. Primary, billing, technical contacts. Role-based access.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-cm-docs')">
+            <span class="submod-icon">📁</span>
+            <div class="submod-title">Documents Vault</div>
+            <div class="submod-desc">All contracts, proposals, reports, and deliverables stored per client. Version-controlled.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-cm-history')">
+            <span class="submod-icon">📈</span>
+            <div class="submod-title">Account History</div>
+            <div class="submod-desc">All projects, invoices, payments, communications. 360° client view.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-cm-profile" class="detail-panel" style="--panel-accent:#C9A84C">
+        <button class="panel-close" onclick="closePanel('p-cm-profile')">✕</button>
+        <div class="panel-title">Company Profile</div>
+        <div class="panel-subtitle">TABLE: clients</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Company Name</div><div class="field-type">VARCHAR(200)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Industry</div><div class="field-type">VARCHAR(100)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Company Size</div><div class="field-type">ENUM: 1-10, 11-50, 51-200, 200+</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Website</div><div class="field-type">VARCHAR(300)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Billing Address</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">GST / Tax ID</div><div class="field-type">VARCHAR(50)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Account Tier</div><div class="field-type">ENUM: standard/priority/enterprise</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Currency</div><div class="field-type">VARCHAR(3) · ISO</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Payment Terms</div><div class="field-type">INT (days e.g. 30, 45, 60)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client Status</div><div class="field-type">ENUM: active/on_hold/completed/churned</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Lifetime Value</div><div class="field-type">DECIMAL(12,2) · calculated</div></div>
+        </div>
+      </div>
+
+      <div id="p-cm-contacts" class="detail-panel" style="--panel-accent:#C9A84C">
+        <button class="panel-close" onclick="closePanel('p-cm-contacts')">✕</button>
+        <div class="panel-title">Client Contacts</div>
+        <div class="panel-subtitle">TABLE: client_contacts | many per client</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Full Name</div><div class="field-type">VARCHAR(120)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Email</div><div class="field-type">VARCHAR(255)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Phone</div><div class="field-type">VARCHAR(30)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Job Title</div><div class="field-type">VARCHAR(100)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Role</div><div class="field-type">ENUM: primary/billing/technical/stakeholder</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Portal Access</div><div class="field-type">BOOLEAN</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Notification Prefs</div><div class="field-type">JSON (email/SMS/portal)</div></div>
+        </div>
+      </div>
+
+      <div id="p-cm-docs" class="detail-panel" style="--panel-accent:#C9A84C">
+        <button class="panel-close" onclick="closePanel('p-cm-docs')">✕</button>
+        <div class="panel-title">Documents Vault</div>
+        <div class="panel-subtitle">TABLE: client_documents</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Document Name</div><div class="field-type">VARCHAR(255)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Document Type</div><div class="field-type">ENUM: contract/proposal/invoice/report/deliverable/other</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">File URL</div><div class="field-type">VARCHAR(500) · cloud storage</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Version</div><div class="field-type">INT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Uploaded By</div><div class="field-type">FK → users.id or client</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Visible to Client</div><div class="field-type">BOOLEAN</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Expiry Date</div><div class="field-type">DATE · optional</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Tags</div><div class="field-type">JSON array</div></div>
+        </div>
+      </div>
+
+      <div id="p-cm-history" class="detail-panel" style="--panel-accent:#C9A84C">
+        <button class="panel-close" onclick="closePanel('p-cm-history')">✕</button>
+        <div class="panel-title">Account 360° View</div>
+        <div class="panel-subtitle">VIEW: vw_client_360</div>
+        <ul class="rules-list">
+          <li>All projects (active, completed, paused) with status</li>
+          <li>All invoices (paid, pending, overdue) with totals</li>
+          <li>All proposals sent (accepted, rejected, expired)</li>
+          <li>All contracts (signed, terminated)</li>
+          <li>All communication history (emails, calls, meetings)</li>
+          <li>Total lifetime value calculated and shown</li>
+          <li>Last activity timestamp per category</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="flow-arrow"><span class="arrow-icon">↓</span> Project auto-created from contract milestones</div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 7: PROJECT MANAGEMENT -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sec-project">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Project Management</h2>
+      <div class="section-line"></div>
+      <span class="section-badge" style="color:var(--forest);border-color:var(--forest)">Delivery Engine</span>
+    </div>
+
+    <div style="display:grid;gap:10px;">
+
+      <!-- 7A Onboarding -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#2A5C45"></div>
+          <div class="phase-block-title">A. Project Onboarding</div>
+          <div class="phase-block-sub">Setting up the project structure</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pm-setup')">
+            <span class="submod-icon">⚙️</span>
+            <div class="submod-title">Project Setup</div>
+            <div class="submod-desc">Name, description, dates, budget, team, client linked. Views configured.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-milestones')">
+            <span class="submod-icon">🏁</span>
+            <div class="submod-title">Milestones</div>
+            <div class="submod-desc">Key delivery points. Linked to payment triggers. Client approval gates.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-tasks')">
+            <span class="submod-icon">☑️</span>
+            <div class="submod-title">Tasks &amp; Subtasks</div>
+            <div class="submod-desc">Created from proposal scope. Assigned, prioritised, due-dated. Dependencies set.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-team')">
+            <span class="submod-icon">🧑‍💻</span>
+            <div class="submod-title">Team Assignment</div>
+            <div class="submod-desc">Team members assigned per project and per task. Workload checked. Roles set.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pm-setup" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-setup')">✕</button>
+        <div class="panel-title">Project Setup</div>
+        <div class="panel-subtitle">TABLE: projects</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Project ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Project Name</div><div class="field-type">VARCHAR(200)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client ID</div><div class="field-type">FK → clients.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Contract ID</div><div class="field-type">FK → contracts.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Start Date</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Deadline</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Budget (Total)</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Budget Spent</div><div class="field-type">DECIMAL(12,2) · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: planning/active/on_hold/completed/cancelled</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Project Type</div><div class="field-type">ENUM: fixed/retainer/hourly/milestone</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Priority</div><div class="field-type">ENUM: low/medium/high/critical</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Project Manager</div><div class="field-type">FK → users.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Default View</div><div class="field-type">ENUM: list/kanban/gantt/timeline</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Health Status</div><div class="field-type">ENUM: on_track/at_risk/delayed · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Completion %</div><div class="field-type">DECIMAL(5,2) · auto-calculated</div></div>
+        </div>
+      </div>
+
+      <div id="p-pm-milestones" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-milestones')">✕</button>
+        <div class="panel-title">Milestones</div>
+        <div class="panel-subtitle">TABLE: project_milestones</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Milestone Name</div><div class="field-type">VARCHAR(200)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Due Date</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: pending/in_progress/completed/delayed</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Linked Tasks</div><div class="field-type">JSON array of task IDs</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Payment Trigger</div><div class="field-type">BOOLEAN · triggers invoice on complete</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Invoice Amount</div><div class="field-type">DECIMAL(12,2) · if payment_trigger=true</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client Approval Req</div><div class="field-type">BOOLEAN</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Approved At</div><div class="field-type">TIMESTAMP · client approval</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Completion Note</div><div class="field-type">TEXT</div></div>
+        </div>
+        <ul class="rules-list" style="margin-top:10px">
+          <li class="auto-rule">Milestone completed + payment_trigger=true → invoice auto-generated</li>
+          <li class="auto-rule">Client notified when milestone is reached</li>
+          <li class="warn-rule">Overdue milestone flags project as "At Risk" automatically</li>
+        </ul>
+      </div>
+
+      <div id="p-pm-tasks" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-tasks')">✕</button>
+        <div class="panel-title">Tasks &amp; Subtasks</div>
+        <div class="panel-subtitle">TABLE: tasks | TABLE: subtasks</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Task ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Task Name</div><div class="field-type">VARCHAR(300)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Project ID</div><div class="field-type">FK → projects.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Milestone ID</div><div class="field-type">FK → project_milestones.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Assigned To</div><div class="field-type">FK → users.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Priority</div><div class="field-type">ENUM: low/medium/high/urgent</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: todo/in_progress/review/done/blocked</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Start Date</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Due Date</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Estimated Hours</div><div class="field-type">DECIMAL(6,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Logged Hours</div><div class="field-type">DECIMAL(6,2) · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Dependency Tasks</div><div class="field-type">JSON array of task IDs</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Billable</div><div class="field-type">BOOLEAN</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Tags / Labels</div><div class="field-type">JSON array</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Attachments</div><div class="field-type">JSON array of file URLs</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Comments</div><div class="field-type">→ TABLE: task_comments</div></div>
+        </div>
+      </div>
+
+      <div id="p-pm-team" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-team')">✕</button>
+        <div class="panel-title">Team Assignment</div>
+        <div class="panel-subtitle">TABLE: project_members</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">User ID</div><div class="field-type">FK → users.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Project Role</div><div class="field-type">ENUM: manager/member/reviewer/client</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Hourly Rate</div><div class="field-type">DECIMAL(8,2) · for billing</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Allocated Hours/week</div><div class="field-type">INT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Notifications</div><div class="field-type">JSON (what to notify on)</div></div>
+        </div>
+      </div>
+
+      <!-- 7B Engagement -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#2A5C45"></div>
+          <div class="phase-block-title">B. Engagement</div>
+          <div class="phase-block-sub">Day-to-day work and collaboration</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pm-time')">
+            <span class="submod-icon">⏱️</span>
+            <div class="submod-title">Time Tracking</div>
+            <div class="submod-desc">Timer per task. Manual entry. Billable flagging. Linked to invoicing.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-collab')">
+            <span class="submod-icon">💬</span>
+            <div class="submod-title">Collaboration</div>
+            <div class="submod-desc">Task comments, @mentions, file sharing, feedback threads. Client can join.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-cr')">
+            <span class="submod-icon">🔄</span>
+            <div class="submod-title">Change Requests</div>
+            <div class="submod-desc">Client submits CR. Impact assessed. Quote raised. Approved → new tasks added.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-workload')">
+            <span class="submod-icon">📊</span>
+            <div class="submod-title">Workload View</div>
+            <div class="submod-desc">All team members, capacity, assigned hours, overload warnings per week.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pm-time" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-time')">✕</button>
+        <div class="panel-title">Time Tracking</div>
+        <div class="panel-subtitle">TABLE: time_logs</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Log ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Task ID</div><div class="field-type">FK → tasks.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">User ID</div><div class="field-type">FK → users.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Date</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Hours Logged</div><div class="field-type">DECIMAL(6,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Billable</div><div class="field-type">BOOLEAN</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Hourly Rate (at log)</div><div class="field-type">DECIMAL(8,2) · snapshot</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Description</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Invoice ID</div><div class="field-type">FK → invoices.id · set when billed</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Billed</div><div class="field-type">BOOLEAN · default false</div></div>
+        </div>
+      </div>
+
+      <div id="p-pm-cr" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-cr')">✕</button>
+        <div class="panel-title">Change Request (CR) Flow</div>
+        <div class="panel-subtitle">TABLE: change_requests</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">CR ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">CR Number</div><div class="field-type">VARCHAR(20) · CR-001</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Requested By</div><div class="field-type">FK → client_contacts.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Description</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Impact Assessment</div><div class="field-type">TEXT · PM fills</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Additional Hours</div><div class="field-type">DECIMAL(6,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Additional Cost</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: pending/approved/rejected</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Approved By</div><div class="field-type">FK → client_contacts.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">New Tasks Created</div><div class="field-type">JSON array of task IDs</div></div>
+        </div>
+      </div>
+
+      <!-- 7C Reporting -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#2A5C45"></div>
+          <div class="phase-block-title">C. Reporting</div>
+          <div class="phase-block-sub">Internal and client-facing project reports</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pm-rep-progress')">
+            <span class="submod-icon">📈</span>
+            <div class="submod-title">Progress Report</div>
+            <div class="submod-desc">% done, tasks completed this week, upcoming tasks, blockers. Auto-sent to client.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-rep-time')">
+            <span class="submod-icon">🕒</span>
+            <div class="submod-title">Time Report</div>
+            <div class="submod-desc">Estimated vs actual hours, per task, per person, per project. Billable breakdown.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-rep-budget')">
+            <span class="submod-icon">💰</span>
+            <div class="submod-title">Budget Report</div>
+            <div class="submod-desc">Budget consumed, remaining, burn rate, projected at completion.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-rep-health')">
+            <span class="submod-icon">🟢</span>
+            <div class="submod-title">Project Health</div>
+            <div class="submod-desc">On Track / At Risk / Delayed. Auto-calculated from milestones and budget.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pm-rep-progress" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-rep-progress')">✕</button>
+        <div class="panel-title">Progress Report</div>
+        <div class="panel-subtitle">TABLE: project_reports | auto-generated on schedule</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Report ID</div><div class="field-type">UUID</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Period</div><div class="field-type">ENUM: weekly/bi-weekly/monthly</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Report Date</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Overall Progress %</div><div class="field-type">DECIMAL(5,2) · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Tasks Done This Period</div><div class="field-type">INT · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Upcoming Tasks</div><div class="field-type">JSON · next 2 weeks</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Blockers</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">PM Notes</div><div class="field-type">TEXT · narrative update</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Sent To Client</div><div class="field-type">BOOLEAN</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client Acknowledged</div><div class="field-type">BOOLEAN + TIMESTAMP</div></div>
+        </div>
+        <ul class="rules-list" style="margin-top:10px">
+          <li class="auto-rule">Auto-generated on reporting schedule set at kickoff</li>
+          <li class="auto-rule">Emailed to client contacts + visible in portal</li>
+        </ul>
+      </div>
+
+      <!-- 7D Tracking -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#2A5C45"></div>
+          <div class="phase-block-title">D. Tracking</div>
+          <div class="phase-block-sub">Real-time progress, risks, and deliverable tracking</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pm-track-gantt')">
+            <span class="submod-icon">📅</span>
+            <div class="submod-title">Gantt / Timeline</div>
+            <div class="submod-desc">Full project timeline. Task dependencies. Drag to reschedule. Baselines.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-track-risk')">
+            <span class="submod-icon">⚠️</span>
+            <div class="submod-title">Risk Register</div>
+            <div class="submod-desc">Identified risks, impact level, owner, mitigation steps. Auto-flag when triggered.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-track-approval')">
+            <span class="submod-icon">👁️</span>
+            <div class="submod-title">Deliverable Approvals</div>
+            <div class="submod-desc">Share deliverable with client. Client reviews and approves or requests changes.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pm-track-risk" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-track-risk')">✕</button>
+        <div class="panel-title">Risk Register</div>
+        <div class="panel-subtitle">TABLE: project_risks</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Risk Description</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Category</div><div class="field-type">ENUM: scope/budget/timeline/resource/external</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Probability</div><div class="field-type">ENUM: low/medium/high</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Impact</div><div class="field-type">ENUM: low/medium/high/critical</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Risk Score</div><div class="field-type">INT · probability × impact · auto</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Owner</div><div class="field-type">FK → users.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Mitigation Plan</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: open/mitigated/closed/triggered</div></div>
+        </div>
+      </div>
+
+      <div id="p-pm-track-approval" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-track-approval')">✕</button>
+        <div class="panel-title">Deliverable Approval Flow</div>
+        <div class="panel-subtitle">TABLE: deliverable_approvals</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Deliverable Name</div><div class="field-type">VARCHAR(200)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">File / Link</div><div class="field-type">VARCHAR(500)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Version</div><div class="field-type">INT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Sent For Review At</div><div class="field-type">TIMESTAMP</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client Decision</div><div class="field-type">ENUM: pending/approved/changes_requested</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client Feedback</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Approved At</div><div class="field-type">TIMESTAMP</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Revision #</div><div class="field-type">INT · tracked against contract limit</div></div>
+        </div>
+      </div>
+
+      <!-- 7E Documentation -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#2A5C45"></div>
+          <div class="phase-block-title">E. Documentation</div>
+          <div class="phase-block-sub">Project knowledge base and file management</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pm-doc-files')">
+            <span class="submod-icon">📂</span>
+            <div class="submod-title">File Management</div>
+            <div class="submod-desc">Organised file library per project. Versions. Client-visible toggle. Folder structure.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-doc-notes')">
+            <span class="submod-icon">📝</span>
+            <div class="submod-title">Project Notes / Wiki</div>
+            <div class="submod-desc">Internal notes, SOPs, process docs, meeting minutes per project.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pm-doc-close')">
+            <span class="submod-icon">🏆</span>
+            <div class="submod-title">Project Closure</div>
+            <div class="submod-desc">Final delivery signed off. Final invoice triggered. Client feedback collected. Archived.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pm-doc-close" class="detail-panel" style="--panel-accent:#2A5C45">
+        <button class="panel-close" onclick="closePanel('p-pm-doc-close')">✕</button>
+        <div class="panel-title">Project Closure Flow</div>
+        <div class="panel-subtitle">Trigger: all milestones complete + client approval</div>
+        <ul class="rules-list">
+          <li>All deliverables approved by client</li>
+          <li>All milestones marked complete</li>
+          <li>Final invoice generated and sent</li>
+          <li class="auto-rule">Project status → Completed automatically</li>
+          <li class="auto-rule">Client satisfaction survey auto-sent</li>
+          <li>Project archived with all files and docs</li>
+          <li class="auto-rule">Client record updated: project history + total value</li>
+          <li>Testimonial / referral request sent (optional)</li>
+        </ul>
+        <div class="fields-grid" style="margin-top:14px">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Completion Date</div><div class="field-type">DATE · auto</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Final Value Delivered</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client Satisfaction Score</div><div class="field-type">INT (1–10)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Lessons Learned</div><div class="field-type">TEXT (internal)</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="flow-arrow"><span class="arrow-icon">↓</span> Milestones trigger invoices. Tracked time feeds billing.</div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 8: PAYMENT MANAGEMENT -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sec-payment">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Payment Management</h2>
+      <div class="section-line"></div>
+      <span class="section-badge" style="color:var(--rust);border-color:var(--rust)">Revenue Engine</span>
+    </div>
+
+    <div style="display:grid;gap:10px;">
+
+      <!-- 8A Onboarding -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#B54E2A"></div>
+          <div class="phase-block-title">A. Payment Onboarding</div>
+          <div class="phase-block-sub">Setting up billing preferences per client</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pay-setup')">
+            <span class="submod-icon">⚙️</span>
+            <div class="submod-title">Billing Setup</div>
+            <div class="submod-desc">Payment method, currency, billing cycle, payment terms, tax setup per client.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-gateway')">
+            <span class="submod-icon">🔗</span>
+            <div class="submod-title">Payment Gateway</div>
+            <div class="submod-desc">Stripe / PayPal / bank transfer connected. Client saves payment method.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-tax')">
+            <span class="submod-icon">🧾</span>
+            <div class="submod-title">Tax Configuration</div>
+            <div class="submod-desc">GST, VAT, TDS rates configured per client / region. Auto-applied on invoices.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pay-setup" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-setup')">✕</button>
+        <div class="panel-title">Client Billing Setup</div>
+        <div class="panel-subtitle">TABLE: client_billing_settings</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client ID</div><div class="field-type">FK → clients.id · 1:1</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Currency</div><div class="field-type">VARCHAR(3) · ISO e.g. INR, USD</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Payment Terms</div><div class="field-type">INT (days: 15, 30, 45, 60)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Billing Cycle</div><div class="field-type">ENUM: milestone/monthly/quarterly/project_end</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Late Fee %</div><div class="field-type">DECIMAL(5,2) · applied after due date</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Preferred Gateway</div><div class="field-type">ENUM: stripe/paypal/bank/cheque</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Tax ID (Client GST)</div><div class="field-type">VARCHAR(50)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Billing Contact</div><div class="field-type">FK → client_contacts.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Invoice Footer Notes</div><div class="field-type">TEXT</div></div>
+        </div>
+      </div>
+
+      <div id="p-pay-tax" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-tax')">✕</button>
+        <div class="panel-title">Tax Configuration</div>
+        <div class="panel-subtitle">TABLE: tax_rates | TABLE: client_tax_overrides</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Tax Name</div><div class="field-type">VARCHAR(50) e.g. GST, VAT, TDS</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Rate %</div><div class="field-type">DECIMAL(5,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Apply To</div><div class="field-type">ENUM: all/services/products/specific</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Region</div><div class="field-type">VARCHAR(100)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Compound</div><div class="field-type">BOOLEAN</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Auto-apply</div><div class="field-type">BOOLEAN</div></div>
+        </div>
+      </div>
+
+      <!-- 8B Quoting -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#B54E2A"></div>
+          <div class="phase-block-title">B. Quoting</div>
+          <div class="phase-block-sub">Formal pricing documents for additional work</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pay-quote-builder')">
+            <span class="submod-icon">📊</span>
+            <div class="submod-title">Quote Builder</div>
+            <div class="submod-desc">Line-item quotes for CRs or new work. Discounts, bundles, alternate options.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-quote-flow')">
+            <span class="submod-icon">✅</span>
+            <div class="submod-title">Quote Approval Flow</div>
+            <div class="submod-desc">Sent to client. Client accepts / negotiates. On accept → auto invoice raised.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pay-quote-builder" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-quote-builder')">✕</button>
+        <div class="panel-title">Quote Builder</div>
+        <div class="panel-subtitle">TABLE: quotes | TABLE: quote_line_items</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Quote ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Quote Number</div><div class="field-type">VARCHAR(20) · QT-2024-001</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client ID</div><div class="field-type">FK → clients.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Project ID</div><div class="field-type">FK → projects.id · optional</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">CR ID</div><div class="field-type">FK → change_requests.id · optional</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: draft/sent/accepted/rejected/expired</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Valid Until</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Subtotal</div><div class="field-type">DECIMAL(12,2) · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Discount</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Tax Amount</div><div class="field-type">DECIMAL(12,2) · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Grand Total</div><div class="field-type">DECIMAL(12,2) · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Notes / Terms</div><div class="field-type">TEXT</div></div>
+        </div>
+      </div>
+
+      <div id="p-pay-quote-flow" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-quote-flow')">✕</button>
+        <div class="panel-title">Quote → Invoice Automation</div>
+        <div class="panel-subtitle">Trigger: quotes.status = accepted</div>
+        <ul class="rules-list">
+          <li class="auto-rule">Quote accepted → Invoice auto-generated with same line items</li>
+          <li class="auto-rule">Invoice sent to client within system</li>
+          <li class="auto-rule">CR linked to project tasks are auto-activated</li>
+          <li class="auto-rule">Project budget updated with CR amount</li>
+        </ul>
+      </div>
+
+      <!-- 8C Invoicing -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#B54E2A"></div>
+          <div class="phase-block-title">C. Invoicing</div>
+          <div class="phase-block-sub">All invoice types — deposit, milestone, time-based, recurring</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pay-inv-types')">
+            <span class="submod-icon">🧾</span>
+            <div class="submod-title">Invoice Types</div>
+            <div class="submod-desc">Deposit, milestone, progress, final, recurring retainer, time-and-materials.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-inv-fields')">
+            <span class="submod-icon">📋</span>
+            <div class="submod-title">Invoice Fields</div>
+            <div class="submod-desc">Full field breakdown. Line items, tax, discounts, payment link, due date, ref.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-inv-lifecycle')">
+            <span class="submod-icon">🔄</span>
+            <div class="submod-title">Invoice Lifecycle</div>
+            <div class="submod-desc">Draft → Sent → Viewed → Paid / Overdue. Auto reminders. Late fee auto-apply.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pay-inv-types" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-inv-types')">✕</button>
+        <div class="panel-title">Invoice Types</div>
+        <div class="panel-subtitle">TABLE: invoices | field: invoice_type</div>
+        <table class="mini-table">
+          <thead><tr><th>Type</th><th>When Created</th><th>Trigger</th></tr></thead>
+          <tbody>
+            <tr><td><code>deposit</code></td><td>After contract signed</td><td>Auto on contract sign</td></tr>
+            <tr><td><code>milestone</code></td><td>On milestone completion</td><td>Auto if payment_trigger=true</td></tr>
+            <tr><td><code>progress</code></td><td>Periodic billing (monthly etc.)</td><td>Auto on billing cycle</td></tr>
+            <tr><td><code>time_materials</code></td><td>Billed from time logs</td><td>Manual trigger by PM</td></tr>
+            <tr><td><code>final</code></td><td>Project completion</td><td>Auto on project close</td></tr>
+            <tr><td><code>retainer</code></td><td>Monthly recurring</td><td>Auto on schedule</td></tr>
+            <tr><td><code>credit_note</code></td><td>Refunds / corrections</td><td>Manual</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="p-pay-inv-fields" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-inv-fields')">✕</button>
+        <div class="panel-title">Invoice Fields</div>
+        <div class="panel-subtitle">TABLE: invoices | TABLE: invoice_line_items</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Invoice ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Invoice Number</div><div class="field-type">VARCHAR(20) · INV-2024-001</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client ID</div><div class="field-type">FK → clients.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Project ID</div><div class="field-type">FK → projects.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Milestone ID</div><div class="field-type">FK → project_milestones.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Invoice Type</div><div class="field-type">ENUM (see invoice types)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Issue Date</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Due Date</div><div class="field-type">DATE · issue + payment_terms</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Status</div><div class="field-type">ENUM: draft/sent/viewed/partially_paid/paid/overdue/cancelled</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Subtotal</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Discount Amount</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Tax Amount</div><div class="field-type">DECIMAL(12,2) · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Grand Total</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Amount Paid</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Balance Due</div><div class="field-type">DECIMAL(12,2) · calculated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Currency</div><div class="field-type">VARCHAR(3)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Payment Link</div><div class="field-type">VARCHAR(500) · auto-generated</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">PDF URL</div><div class="field-type">VARCHAR(500)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Notes</div><div class="field-type">TEXT</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Internal Reference</div><div class="field-type">VARCHAR(100)</div></div>
+        </div>
+      </div>
+
+      <div id="p-pay-inv-lifecycle" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-inv-lifecycle')">✕</button>
+        <div class="panel-title">Invoice Lifecycle</div>
+        <div class="panel-subtitle">Status flow with auto-triggers</div>
+        <div class="status-flow" style="margin-bottom:14px">
+          <span class="status-pill">Draft</span>
+          <span class="status-arrow">›</span>
+          <span class="status-pill active-status">Sent</span>
+          <span class="status-arrow">›</span>
+          <span class="status-pill">Viewed</span>
+          <span class="status-arrow">›</span>
+          <span class="status-pill trigger-status">Paid ⚡</span>
+          <span class="status-arrow">·</span>
+          <span class="status-pill" style="background:#FEE2E2;border-color:#F0B49A;color:#92400E;">Overdue</span>
+        </div>
+        <ul class="rules-list">
+          <li class="auto-rule">Invoice sent → client notified via email + portal</li>
+          <li class="auto-rule">3 days before due → first reminder auto-sent</li>
+          <li class="auto-rule">Due date passed → status → Overdue, rep alerted</li>
+          <li class="auto-rule">7 days overdue → second reminder + escalation to account manager</li>
+          <li class="auto-rule">Late fee auto-applied based on client billing settings</li>
+          <li class="auto-rule">Payment received → status → Paid, receipt auto-sent to client</li>
+          <li class="auto-rule">Final payment received → project closure flow triggered</li>
+        </ul>
+      </div>
+
+      <!-- 8D Management -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#B54E2A"></div>
+          <div class="phase-block-title">D. Payment Management</div>
+          <div class="phase-block-sub">Tracking all payments, receipts, partial payments, refunds</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pay-mgmt-payments')">
+            <span class="submod-icon">💳</span>
+            <div class="submod-title">Payments Received</div>
+            <div class="submod-desc">Full payment log. Partial payment support. Reconciliation with invoices.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-mgmt-reports')">
+            <span class="submod-icon">📊</span>
+            <div class="submod-title">Revenue Reports</div>
+            <div class="submod-desc">Revenue by client, project, period, type. Paid vs outstanding. Forecast.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-mgmt-refund')">
+            <span class="submod-icon">↩️</span>
+            <div class="submod-title">Refunds &amp; Credit Notes</div>
+            <div class="submod-desc">Partial / full refund process. Credit notes issued. Accounting records updated.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pay-mgmt-payments" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-mgmt-payments')">✕</button>
+        <div class="panel-title">Payments Received Log</div>
+        <div class="panel-subtitle">TABLE: payments</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Payment ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Invoice ID</div><div class="field-type">FK → invoices.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Client ID</div><div class="field-type">FK → clients.id</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Amount Paid</div><div class="field-type">DECIMAL(12,2)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Currency</div><div class="field-type">VARCHAR(3)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Payment Method</div><div class="field-type">ENUM: stripe/paypal/bank_transfer/cash/cheque</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Gateway Transaction ID</div><div class="field-type">VARCHAR(200)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Payment Date</div><div class="field-type">DATE</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Receipt Sent</div><div class="field-type">BOOLEAN · auto</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Notes</div><div class="field-type">TEXT</div></div>
+        </div>
+      </div>
+
+      <div id="p-pay-mgmt-reports" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-mgmt-reports')">✕</button>
+        <div class="panel-title">Revenue Reports</div>
+        <div class="panel-subtitle">VIEW: vw_revenue_summary | VIEW: vw_outstanding_ar</div>
+        <ul class="rules-list">
+          <li>Total revenue: current month / quarter / year (filters)</li>
+          <li>Revenue by client: top clients by value</li>
+          <li>Revenue by project type: fixed / retainer / hourly</li>
+          <li>Outstanding receivables (AR): total overdue, by client, ageing (30/60/90+)</li>
+          <li>Collected vs expected per period</li>
+          <li>Forecast: upcoming invoices scheduled</li>
+          <li>Profitability: revenue vs hours cost per project</li>
+        </ul>
+      </div>
+
+      <!-- 8E Compliance -->
+      <div class="phase-block">
+        <div class="phase-block-header" onclick="togglePhase(this)">
+          <div class="phase-dot" style="background:#B54E2A"></div>
+          <div class="phase-block-title">E. Compliance</div>
+          <div class="phase-block-sub">Tax, legal, audit trail, data protection</div>
+          <div class="phase-chevron">›</div>
+        </div>
+        <div class="phase-block-body">
+          <div class="submod" onclick="togglePanel('p-pay-comp-audit')">
+            <span class="submod-icon">🔍</span>
+            <div class="submod-title">Audit Trail</div>
+            <div class="submod-desc">Every action on invoice, payment, contract logged with user, timestamp, IP.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-comp-tax')">
+            <span class="submod-icon">📊</span>
+            <div class="submod-title">Tax Reports</div>
+            <div class="submod-desc">GST / VAT collected by period. Export for accounting (CSV, PDF). TDS tracking.</div>
+          </div>
+          <div class="submod" onclick="togglePanel('p-pay-comp-data')">
+            <span class="submod-icon">🔒</span>
+            <div class="submod-title">Data &amp; Legal Compliance</div>
+            <div class="submod-desc">GDPR / data retention policies. Client data deletion on request. Secure storage.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-pay-comp-audit" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-comp-audit')">✕</button>
+        <div class="panel-title">Audit Trail</div>
+        <div class="panel-subtitle">TABLE: audit_logs | append-only</div>
+        <div class="fields-grid">
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Log ID</div><div class="field-type">UUID · PK</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Entity Type</div><div class="field-type">ENUM: invoice/payment/contract/proposal/quote</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Entity ID</div><div class="field-type">UUID · FK to entity</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Action</div><div class="field-type">VARCHAR(100) e.g. created/sent/viewed/paid</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Performed By</div><div class="field-type">FK → users.id (or 'system' for auto)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">IP Address</div><div class="field-type">VARCHAR(50)</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Timestamp</div><div class="field-type">TIMESTAMP · auto · immutable</div></div>
+          <div class="field-item"><div class="field-label">Field</div><div class="field-name">Change Delta</div><div class="field-type">JSON (before/after values)</div></div>
+        </div>
+      </div>
+
+      <div id="p-pay-comp-tax" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-comp-tax')">✕</button>
+        <div class="panel-title">Tax Reports</div>
+        <div class="panel-subtitle">VIEW: vw_tax_summary | exportable</div>
+        <ul class="rules-list">
+          <li>GST / VAT collected per period (monthly, quarterly, yearly)</li>
+          <li>Breakdown by tax rate (e.g. 5%, 12%, 18% GST slabs)</li>
+          <li>Input tax credit (ITC) tracking if applicable</li>
+          <li>TDS deducted by client — shown separately per invoice</li>
+          <li>Export: CSV for accountant, PDF summary for filing</li>
+          <li>GSTIN of all clients stored and shown on invoices</li>
+        </ul>
+      </div>
+
+      <div id="p-pay-comp-data" class="detail-panel" style="--panel-accent:#B54E2A">
+        <button class="panel-close" onclick="closePanel('p-pay-comp-data')">✕</button>
+        <div class="panel-title">Data &amp; Legal Compliance</div>
+        <div class="panel-subtitle">Policy: data_retention_policy | TABLE: data_deletion_requests</div>
+        <ul class="rules-list">
+          <li>All client PII encrypted at rest (AES-256)</li>
+          <li>All financial data stored with 7-year retention (statutory)</li>
+          <li>Client data deletion request flow (GDPR right to erasure)</li>
+          <li>PII masked in exports unless specifically authorized</li>
+          <li>Role-based access — finance team only sees payment data</li>
+          <li>All payment card data handled by gateway (PCI-DSS — never stored in system)</li>
+          <li>Data breach response plan documented and logged</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════ FINAL STATE ═══════ -->
+  <div class="flow-arrow" style="margin-top:32px"><span class="arrow-icon">🏆</span> Project delivered. Client paid in full. Relationship archived. Retainer or repeat work begins.</div>
+
+  <div style="background:var(--ink);border-radius:12px;padding:24px 28px;text-align:center;margin-top:16px">
+    <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--gold);margin-bottom:8px">End of Flow — Project X</div>
+    <div style="font-size:13px;color:#C8B89A;max-width:600px;margin:0 auto;line-height:1.6">
+      Every stage above is interlinked. A won lead auto-creates a client. A signed contract auto-creates a project and deposit invoice. A completed milestone auto-triggers the next invoice. The final payment closes the project. All data lives in one place.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function togglePanel(id) {
+    const panel = document.getElementById(id);
+    const isOpen = panel.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('open'));
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.submod').forEach(s => s.classList.remove('active'));
+
+    if (!isOpen) {
+      panel.classList.add('open');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+  }
 
-    const stampEls = [], lineEls = [], n = SPACES.length;
+  function closePanel(id) {
+    document.getElementById(id).classList.remove('open');
+  }
 
-    SPACES.forEach((sp, i) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'o-stamp';
+  function togglePhase(header) {
+    const body = header.nextElementSibling;
+    const isExpanded = header.classList.contains('expanded');
+    header.classList.toggle('expanded', !isExpanded);
+    body.classList.toggle('open', !isExpanded);
+  }
 
-      const circ = document.createElement('div');
-      circ.className = 'stamp-circ';
-
-      const emo = document.createElement('span');
-      emo.className = 'stamp-emo';
-      emo.textContent = sp.emoji;
-
-      const lbl = document.createElement('div');
-      lbl.className = 'stamp-lbl';
-      lbl.textContent = sp.label;
-
-      circ.appendChild(emo);
-      circ.appendChild(lbl);
-      wrap.appendChild(circ);
-      orbCanvas.appendChild(wrap);
-      stampEls.push(wrap);
-
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('class', 'c-line');
-      connSvg.appendChild(line);
-      lineEls.push(line);
-    });
-
-    function layout() {
-      SPACES.forEach((sp, i) => {
-        const angle = (360 / n) * i;
-        const sPos = polar(angle, ORBIT_R);
-        const innerP = polar(angle, LOGO_EDGE);
-        const outerP = polar(angle, ORBIT_R - STAMP_EDGE);
-        stampEls[i].style.left = sPos.x + 'px';
-        stampEls[i].style.top = sPos.y + 'px';
-        lineEls[i].setAttribute('x1', innerP.x);
-        lineEls[i].setAttribute('y1', innerP.y);
-        lineEls[i].setAttribute('x2', outerP.x);
-        lineEls[i].setAttribute('y2', outerP.y);
-      });
-    }
-    layout();
-    window.addEventListener('resize', layout);
-
-    // Stagger each node — smooth float in, evenly spaced across duration
-    const stepDelay = (DURATION * 0.7) / n; // use 70% of duration for stagger
-    SPACES.forEach((sp, i) => {
-      setTimeout(() => {
-        stampEls[i].classList.add('visible'); // triggers CSS transition — smooth scale+fade
-        lineEls[i].classList.add('on');
-        lPunch.style.opacity = '0';
-        setTimeout(() => {
-          lPunch.innerHTML = `<em>${sp.punch}</em>`;
-          lPunch.style.opacity = '1';
-        }, 200);
-      }, 300 + stepDelay * i);
-    });
-
-    // Progress bar — smooth fill
-    const t0 = Date.now();
-    (function tick() {
-      const pct = Math.min(((Date.now() - t0) / DURATION) * 100, 100);
-      lFill.style.width = pct + '%';
-      const done = Math.min(Math.floor((pct / 100) * n), n - 1);
-      lCap.textContent = pct < 98
-        ? SPACES[done].label + '...'
-        : 'Welcome to Bangalore Express';
-      if (pct < 100) requestAnimationFrame(tick);
-    })();
-
-    // Reveal — elegant fade out loader, fade in page
-    setTimeout(() => {
-      lPunch.style.opacity = '0';
-      setTimeout(() => {
-        lPunch.innerHTML = '<span class="hi">✦ Welcome to Bangalore Express ✦</span>';
-        lPunch.style.opacity = '1';
-      }, 300);
-
-      setTimeout(() => {
-        const loader = document.getElementById('loader');
-        loader.style.transition = 'opacity 0.8s ease';
-        loader.style.opacity = '0';
-        setTimeout(() => {
-          loader.style.display = 'none';
-          document.getElementById('main-content').classList.add('revealed');
-        }, 800);
-      }, 600);
-    }, DURATION);
-
-    // ============================================================
-    // HERO SLIDER
-    // ============================================================
-    let hsCur = 0;
-    const HS_TOTAL = 5;
-    const HS_INTERVAL = 5000;
-    let hsTimer, hsProgressTimer, hsProgress = 0;
-
-    document.getElementById('hsTotalNum').textContent = HS_TOTAL;
-
-    function hsGoTo(idx) {
-      document.getElementById('hs-' + hsCur).classList.remove('active');
-      hsCur = (idx + HS_TOTAL) % HS_TOTAL;
-      document.getElementById('hs-' + hsCur).classList.add('active');
-      document.getElementById('hsCurrentNum').textContent = hsCur + 1;
-      hsResetProgress();
-    }
-
-    function hsNext() { hsGoTo(hsCur + 1); }
-
-    function hsResetProgress() {
-      hsProgress = 0;
-      clearInterval(hsProgressTimer);
-      const fill = document.getElementById('hsProgressFill');
-      fill.style.transition = 'none';
-      fill.style.width = '0%';
-      setTimeout(() => {
-        fill.style.transition = 'width 0.1s linear';
-        hsProgressTimer = setInterval(() => {
-          hsProgress += (100 / (HS_INTERVAL / 100));
-          if (hsProgress >= 100) { hsProgress = 0; }
-          fill.style.width = hsProgress + '%';
-        }, 100);
-      }, 50);
-    }
-
-    // Auto-rotate
-    function hsStartAuto() {
-      clearInterval(hsTimer);
-      hsTimer = setInterval(hsNext, HS_INTERVAL);
-      hsResetProgress();
-    }
-    setTimeout(hsStartAuto, 1400);
-
-    // Restart auto after manual click
-    document.querySelector('.hs-arrow-btn').addEventListener('click', () => {
-      clearInterval(hsTimer);
-      hsTimer = setInterval(hsNext, HS_INTERVAL);
-      hsResetProgress();
-    });
-
-    // ============================================================
-    // SPACES SPLIT SLIDER
-    // ============================================================
-    let curSlide = 0, total = 6;
-    (function buildDots() { const d = document.getElementById('slDots'); for (let i = 0; i < total; i++) { const dot = document.createElement('div'); dot.className = 's-dot' + (i === 0 ? ' on' : ''); dot.onclick = () => go(i); d.appendChild(dot); } })();
-    function go(n) { document.getElementById('sl-' + curSlide).classList.remove('on'); curSlide = (n + total) % total; document.getElementById('sl-' + curSlide).classList.add('on'); document.querySelectorAll('.s-dot').forEach((d, i) => d.classList.toggle('on', i === curSlide)); }
-    function nextSlide() { go(curSlide + 1); }
-    function prevSlide() { go(curSlide - 1); }
-    setInterval(nextSlide, 5400);
-  </script>
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
 </body>
-
 </html>
